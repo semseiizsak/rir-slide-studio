@@ -333,8 +333,8 @@ table.fmt td.n, table.fmt th.n { text-align: right; }
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=1796753822"></script>
-<script src="prompts.js?v=1796753822"></script>
+<script src="data.js?v=1796756729" charset="utf-8"></script>
+<script src="prompts.js?v=1796756729" charset="utf-8"></script>
 <script>
 (function () {
 "use strict";
@@ -404,6 +404,7 @@ function bgSources(bg) {
   if (bg.type === "screen") return [SCR_BY_ID[bg.screen] && SCR_BY_ID[bg.screen].file];
   if (bg.type === "hand") return [SCR_BY_ID[bg.screen] && SCR_BY_ID[bg.screen].hand];
   if (bg.type === "heatmap") return [D.WORDMARK];
+  if (bg.type === "tier" && bg.ex) return TIER_ROWS.flatMap((r) => (bg.ex[r] || []).map(exFile));
   return [];
 }
 function ensureDeckImages(deck) {
@@ -573,6 +574,17 @@ const RECIPES = {
       .concat(TIER_ROWS.map((r, i) => block(r, pick(T[r]), "classic", 48, tierRowY(i), { x: TIER_TX, maxW: 700 }))));
     const slides = [tl];
     if (T.app) slides.push(screenSlide(pick(screensFor(f.lang)).id, "app", pick(T.app), 54));
+    return { topic, slides };
+  },
+  // picture tier list: dark cinematic cover with the hook, then S-D rows filled with the app's exercise pictures
+  "tier-img"(f, o) {
+    const topic = topicOf(f, o); const T = f.topics[topic];
+    const pool = personaImgs("cine"); const dark = pool.length ? pool : ["back", "pov"].flatMap((p) => personaImgs(p));
+    const cov = pick(dark);
+    const cover = slide(Object.assign(photoBg(cov), { dim: 0.25 }), [block("covers", pick(T.covers.concat(f.covers || [])), "classic", 66, 0.5)]);
+    const tl = slide({ type: "tier", ex: T.rows, lang: f.lang }, [block("title", pick(T.title), "classic", 54, 0.1)]);
+    const slides = [cover, tl];
+    if (f.app && f.app.length) slides.push(screenSlide(pick(screensFor(f.lang)).id, "app", pick(f.app), 52));
     return { topic, slides };
   },
   // POV reaction: gym photo + "POV: ..." line, then the phone in hand with the app
@@ -880,6 +892,41 @@ function drawIceberg(ctx) {
   for (let i = 1; i < ICE_LEVELS.length - 1; i++) { const y = H * (ICE_LEVELS[i] + ICE_LEVELS[i + 1]) / 2; ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(W - 40, y); ctx.stroke(); }
   ctx.setLineDash([]);
 }
+const exFile = (id) => "img/ex/" + id + ".webp";
+function exName(id, lang) { const e = (D.EXERCISES || {})[id]; return e ? (e[lang] || e.en || id) : id; }
+function fitLines(ctx, text, maxW, size, weight) {
+  // up to 2 lines, shrinking the font until both fit
+  for (let s = size; s >= 14; s -= 1) {
+    ctx.font = fontOf(weight, s);
+    const words = text.split(" "); const lines = [""];
+    for (const w of words) { const cand = lines[lines.length - 1] ? lines[lines.length - 1] + " " + w : w; if (ctx.measureText(cand).width <= maxW || !lines[lines.length - 1]) lines[lines.length - 1] = cand; else lines.push(w); }
+    if (lines.length <= 2 && lines.every((l) => ctx.measureText(l).width <= maxW)) return { lines, size: s };
+  }
+  return { lines: [text], size: 14 };
+}
+function drawTierImages(ctx, bg) {
+  const top = H * TIER_TOP, rh = H * (TIER_BOT - TIER_TOP) / 5;
+  const x0 = 206, x1 = W - 40;
+  TIER_ROWS.forEach((r, i) => {
+    const ids = (bg.ex[r] || []).slice(0, 3); if (!ids.length) return;
+    const y = top + i * rh + 3, h = rh - 6, slot = (x1 - x0) / 3;
+    const nameH = Math.round(h * 0.27), side = Math.min(h - nameH - 10, slot - 16);
+    const used = ids.length * slot, start = x0 + ((x1 - x0) - used) / 2;
+    ids.forEach((id, k) => {
+      const cx = start + slot * k + slot / 2, ix = cx - side / 2, iy = y + 6;
+      const im = imgNow(exFile(id));
+      ctx.save(); roundRect(ctx, ix, iy, side, side, 12); ctx.clip();
+      ctx.fillStyle = "#0a0a0b"; ctx.fillRect(ix, iy, side, side);
+      if (im) { const s = Math.min(im.width, im.height); ctx.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, ix, iy, side, side); }
+      ctx.restore();
+      ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      const f = fitLines(ctx, exName(id, bg.lang), slot - 14, Math.round(nameH * 0.42), 700);
+      ctx.font = fontOf(700, f.size);
+      f.lines.forEach((l, j) => ctx.fillText(l, cx, iy + side + 6 + j * (f.size + 2)));
+    });
+  });
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+}
 function drawTier(ctx) {
   ctx.fillStyle = "#0e0e10"; ctx.fillRect(0, 0, W, H);
   const top = H * TIER_TOP, rh = H * (TIER_BOT - TIER_TOP) / 5;
@@ -910,6 +957,7 @@ function renderSlide(deck, sl) {
     drawIceberg(ctx);
   } else if (bg.type === "tier") {
     drawTier(ctx);
+    if (bg.ex) drawTierImages(ctx, bg);
   } else {
     ctx.fillStyle = bg.type === "screen" ? "#161616" : "#000"; ctx.fillRect(0, 0, W, H);
     const src = bgSources(bg)[0];
