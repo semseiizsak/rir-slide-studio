@@ -27,7 +27,48 @@ window.RIR_DATA = (function () {
     { id: "m_gorilla",      file: "img/m_gorilla.jpg",      persona: "meme",     ty: 0.17, tags: ["gorilla", "spotting", "chimp", "bench press"] },
     { id: "m_capy",         file: "img/m_capy.jpg",         persona: "meme",     ty: 0.31, tags: ["capybara", "lying on bench", "rest"] },
     { id: "m_bench",        file: "img/m_bench.jpg",        persona: "meme",     ty: 0.17, tags: ["bodybuilder", "park bench", "grandmas", "sore"] },
-    { id: "m_hamster",      file: "img/m_hamster.jpg",      persona: "meme",     ty: 0.29, tags: ["hamster", "treadmill", "exhausted", "cardio"] }
+    { id: "m_hamster",      file: "img/m_hamster.jpg",      persona: "meme",     ty: 0.29, tags: ["hamster", "treadmill", "exhausted", "cardio"] },
+    { id: "girl_abduction", file: "img/girl_abduction.jpg", persona: "girl", ty: 0.17, tags: ["hip abduction machine", "glutes"] },
+    { id: "girl_bench_rest", file: "img/girl_bench_rest.jpg", persona: "girl", ty: 0.17, tags: ["resting", "water bottle", "between sets"] },
+    { id: "girl_cable_selfie", file: "img/girl_cable_selfie.jpg", persona: "girl", ty: 0.5, tags: ["mirror selfie", "cable machines", "phone covers face"] },
+    { id: "girl_legpress", file: "img/girl_legpress.jpg", persona: "girl", ty: 0.17, tags: ["leg press", "phone", "between sets"] },
+    { id: "girl_locker_selfie", file: "img/girl_locker_selfie.jpg", persona: "girl", ty: 0.72, tags: ["mirror selfie", "locker room", "phone covers face"] },
+    { id: "girl_pulldown", file: "img/girl_pulldown.jpg", persona: "girl", ty: 0.5, tags: ["lat pulldown", "from behind", "back"] },
+    { id: "girl_rdl", file: "img/girl_rdl.jpg", persona: "girl", ty: 0.17, tags: ["romanian deadlift", "dumbbells"] },
+    { id: "girl_squat", file: "img/girl_squat.jpg", persona: "girl", ty: 0.17, tags: ["squat", "barbell", "from behind"] },
+    { id: "girl_walkin", file: "img/girl_walkin.jpg", persona: "girl", ty: 0.17, tags: ["walking into the gym", "from behind", "gym bag"] },
+    { id: "girl_kickback", file: "img/girl_kickback.jpg", persona: "girl", ty: 0.17, tags: ["cable kickback", "glutes"] },
+    { id: "hu_backselfie", file: "img/hu_backselfie.jpg", persona: "hu-guy", ty: 0.72, tags: ["mirror selfie", "back", "lats", "phone covers face"] },
+    { id: "hu_bench_rest", file: "img/hu_bench_rest.jpg", persona: "hu-guy", ty: 0.17, tags: ["resting", "phone", "between sets"] },
+    { id: "hu_cablecurl", file: "img/hu_cablecurl.jpg", persona: "hu-guy", ty: 0.17, tags: ["cable curl", "biceps", "side view"] },
+    { id: "hu_floor", file: "img/hu_floor.jpg", persona: "hu-guy", ty: 0.17, tags: ["exhausted", "gym floor", "after a hard set"] },
+    { id: "hu_hacksquat", file: "img/hu_hacksquat.jpg", persona: "hu-guy", ty: 0.17, tags: ["hack squat", "legs", "side view"] },
+    { id: "hu_incline_bench", file: "img/hu_incline_bench.jpg", persona: "hu-guy", ty: 0.17, tags: ["incline bench press", "barbell", "candid"] },
+    { id: "hu_lateral", file: "img/hu_lateral.jpg", persona: "hu-guy", ty: 0.17, tags: ["cable lateral raise", "shoulders", "from behind"] },
+    { id: "hu_plate", file: "img/hu_plate.jpg", persona: "hu-guy", ty: 0.17, tags: ["loading plates", "squat rack", "from behind"] },
+    { id: "hu_pulldown", file: "img/hu_pulldown.jpg", persona: "hu-guy", ty: 0.5, tags: ["lat pulldown", "from behind", "back"] },
+    { id: "hu_rdl", file: "img/hu_rdl.jpg", persona: "hu-guy", ty: 0.17, tags: ["romanian deadlift", "barbell", "hamstrings"] },
+    { id: "hu_row_machine", file: "img/hu_row_machine.jpg", persona: "hu-guy", ty: 0.17, tags: ["row machine", "side view", "back"] },
+    { id: "back_aisle", file: "img/back_aisle.jpg", persona: "back", ty: 0.5, tags: ["walking away", "towel", "dark gym"] },
+    { id: "back_deadlift", file: "img/back_deadlift.jpg", persona: "back", ty: 0.17, tags: ["deadlift lockout", "from behind"] },
+    { id: "back_mirror", file: "img/back_mirror.jpg", persona: "back", ty: 0.17, tags: ["back", "mirror", "top light"] },
+    { id: "back_pullup", file: "img/back_pullup.jpg", persona: "back", ty: 0.17, tags: ["pull-up", "back", "from behind"] },
+    { id: "back_row", file: "img/back_row.jpg", persona: "back", ty: 0.17, tags: ["cable row", "back", "from behind"] },
+    { id: "m_cat", file: "img/m_cat.jpg", persona: "meme", ty: 0.17, tags: ["cat", "chest fly machine", "unimpressed"] },
+    { id: "m_dog", file: "img/m_dog.jpg", persona: "meme", ty: 0.17, tags: ["golden retriever", "spotting", "bench press"] },
+    { id: "m_pug", file: "img/m_pug.jpg", persona: "meme", ty: 0.17, tags: ["pug", "exhausted", "yoga mat"] },
+    { id: "m_raccoon", file: "img/m_raccoon.jpg", persona: "meme", ty: 0.17, tags: ["raccoon", "dumbbell rack", "night"] },
+    { id: "m_sloth", file: "img/m_sloth.jpg", persona: "meme", ty: 0.17, tags: ["sloth", "pull-up bar"] },
+    { id: "m_tortoise", file: "img/m_tortoise.jpg", persona: "meme", ty: 0.17, tags: ["tortoise", "treadmill"] },
+    { id: "pov_bench_ceiling", file: "img/pov_bench_ceiling.jpg", persona: "pov", ty: 0.5, tags: ["pov", "lying on bench", "ceiling"] },
+    { id: "pov_rack", file: "img/pov_rack.jpg", persona: "pov", ty: 0.5, tags: ["pov", "squat rack", "dark gym"] },
+    { id: "car_aftergym", file: "img/car_aftergym.jpg", persona: "car-guy", ty: 0.27, tags: ["car selfie", "after gym", "tired smile"] },
+    { id: "car_night", file: "img/car_night.jpg", persona: "car-guy", ty: 0.27, tags: ["car selfie", "night", "streetlight"] },
+    { id: "car_rain", file: "img/car_rain.jpg", persona: "car-guy", ty: 0.27, tags: ["car selfie", "rain"] },
+    { id: "pov_car", file: "img/pov_car.jpg", persona: "pov", ty: 0.5, tags: ["pov", "car", "night", "steering wheel"] },
+    { id: "pov_chalk", file: "img/pov_chalk.jpg", persona: "pov", ty: 0.5, tags: ["pov", "chalk", "barbell", "hands"] },
+    { id: "pov_legpress", file: "img/pov_legpress.jpg", persona: "pov", ty: 0.5, tags: ["pov", "leg press", "feet"] },
+    { id: "pov_shaker", file: "img/pov_shaker.jpg", persona: "pov", ty: 0.5, tags: ["pov", "shaker", "dark gym"] }
   ];
 
   // app screenshots (status bar already cropped). hand = phone-in-hand composite of the same screen.
@@ -625,7 +666,13 @@ window.RIR_DATA = (function () {
           "{n} mistakes I made in my first year at the gym",
           "{n} gym tips from a girl who wasted a year doing it wrong",
           "{n} things I stopped doing at the gym (and it finally worked)",
-          "{n} beginner gym tips I'd tell my younger self"
+          "{n} beginner gym tips I'd tell my younger self",
+          "{n} things that changed my body more than cardio ever did",
+          "how I finally started seeing progress (after a year of nothing)",
+          "{n} glute tips I'd pay money to know sooner",
+          "{n} gym habits that made me stop feeling lost at the gym",
+          "if you're a girl starting the gym, read this first",
+          "{n} things I do every leg day now"
         ],
         tips: [
           "heavy hip thrusts > 100 kickbacks\nyour glutes need load, not burn",
@@ -641,7 +688,16 @@ window.RIR_DATA = (function () {
           "add weight when it gets easy\nthe same 10 kg for months won't change anything",
           "Romanian deadlifts are underrated\nhamstrings and glutes in one move",
           "sleep is part of the program\nthe progress happens after the gym",
-          "bring a plan\nwandering around the gym is not a workout"
+          "bring a plan\nwandering around the gym is not a workout",
+          "track your lifts, not just your weight\nthe scale won't show the muscle you built",
+          "hip thrust with a pause at the top\n1 second squeeze, every rep",
+          "train legs twice a week\nonce is not enough for real growth",
+          "warm up with lighter sets\nnot 20 minutes on the bike",
+          "the last 2 reps are the ones that count\nif they're easy, it's too light",
+          "nobody is watching you\neveryone is busy with their own set",
+          "cable kickbacks are a finisher\nnot your main exercise",
+          "eat before you train\nyou can't lift heavy on an empty stomach",
+          "deload when you feel beat up\none easy week, then you come back stronger"
         ],
         appTips: [
           "write down every set.\nif the numbers never go up, neither will your glutes",
@@ -651,11 +707,15 @@ window.RIR_DATA = (function () {
           "I check last week's weights here\nbefore I touch a dumbbell",
           "my plan is already on my phone.\nI open it, I train, I log",
           "I write down every set.\nit's the only way I know I'm getting stronger",
-          "I let the rest timer run here\nafter every set, no more guessing"
+          "I let the rest timer run here\nafter every set, no more guessing",
+          "if I had 3+ reps left,\nthe weight goes up next week. it's all in here",
+          "my glute days are planned in here.\nno more guessing what to do next"
         ]
       },
       captions: [
         "save this for your next leg day",
+        "screenshot this before leg day",
+        "tag the friend who needs this",
         "which one did you learn the hard way?",
         "send this to your gym bestie",
         "I wish I knew this on day one",
@@ -665,6 +725,255 @@ window.RIR_DATA = (function () {
         "trust the process, but write it down"
       ],
       tags: ["#gymgirl", "#glutes", "#gymtipsforbeginners"]
+    },
+
+    // ---------------------------------------------------------------- ES gym girl
+    {
+      id: "es-girl", label: "ES chica gym", lang: "es", persona: "girl",
+      note: "Same as EN gym girl, in Spanish. App slides show the HU screens until Spanish ones exist.",
+      banks: {
+        covers: [
+          "{n} consejos de gym que me habrían ahorrado MESES",
+          "{n} cosas que ojalá hubiera sabido mi primer día en el gym",
+          "{n} cosas que de verdad hicieron crecer mis glúteos",
+          "{n} errores que cometí en mi primer año de gym",
+          "{n} cosas que dejé de hacer en el gym (y por fin funcionó)",
+          "si eres chica y empiezas el gym, lee esto primero",
+          "{n} consejos de gym que nadie me dio cuando empecé",
+          "cómo por fin empecé a ver resultados (después de un año sin nada)"
+        ],
+        tips: [
+          "hip thrust pesado > 100 patadas de glúteo\ntus glúteos necesitan carga, no ardor",
+          "primero pesas, después escaladora\nno al revés",
+          "para cuando te queden 1-2 repeticiones,\nno cuando empiece a arder",
+          "come suficiente proteína\ntus músculos necesitan con qué crecer",
+          "deja de cambiar de rutina cada semana\ndale al menos 8 semanas",
+          "baja más despacio\ncontrola el peso, no lo dejes caer",
+          "divide el día de pierna en dos\nuno de glúteo y uno de cuádriceps",
+          "no te vas a poner enorme sin querer\nel músculo tarda años",
+          "no te saltes el tren superior\nuna espalda fuerte mejora todo",
+          "descansa 2-3 minutos en series pesadas\nno pierdes tiempo, te recuperas",
+          "sube el peso cuando se vuelva fácil\nlos mismos 10 kg durante meses no cambian nada",
+          "el peso muerto rumano está infravalorado\nisquios y glúteos en un solo ejercicio",
+          "dormir es parte del plan\nel progreso pasa después del gym",
+          "ve con un plan\ndar vueltas por el gym no es entrenar",
+          "las últimas 2 repeticiones son las que cuentan\nsi son fáciles, pesa muy poco",
+          "nadie te está mirando\ntodos están con su serie"
+        ],
+        appTips: [
+          "apunta cada serie.\nsi los números no suben, tus glúteos tampoco",
+          "apunto cada serie aquí.\nsi la semana pasada fue fácil, subo el peso",
+          "ya no entreno de memoria.\ncada entreno queda guardado aquí",
+          "apunta cuántas repeticiones te quedaban.\nyo lo hago después de cada serie, aquí",
+          "miro los pesos de la semana pasada aquí\nantes de tocar una mancuerna",
+          "mi plan ya está en el móvil.\nlo abro, entreno y apunto"
+        ]
+      },
+      captions: [
+        "guárdalo para tu próximo día de pierna",
+        "¿cuál aprendiste por las malas?",
+        "mándaselo a tu amiga del gym",
+        "ojalá lo hubiera sabido el primer día",
+        "empieza mañana con el consejo 1",
+        "chicas que empiezan, esto es para vosotras"
+      ],
+      tags: ["#gymgirl", "#gluteos", "#consejosgym"]
+    },
+
+    // ---------------------------------------------------------------- HU gym girl
+    {
+      id: "hu-girl", label: "HU edzős lány", lang: "hu", persona: "girl",
+      note: "Same as EN gym girl, in Hungarian.",
+      banks: {
+        covers: [
+          "{n} edzőtermi tipp, ami HÓNAPOKAT spórolt volna nekem",
+          "{n} dolog, amit bárcsak tudtam volna az első edzésem előtt",
+          "{n} dolog, amitől tényleg nőtt a fenekem",
+          "{n} hiba, amit az első évemben elkövettem a teremben",
+          "{n} dolog, amit abbahagytam a teremben (és végre működött)",
+          "Ha lányként most kezded a termet, ezt olvasd el először",
+          "{n} tipp, amit kezdőként senki nem mondott el",
+          "Így kezdtem végre fejlődni (egy év semmi után)"
+        ],
+        tips: [
+          "nehéz hip thrust > 100 hátrarúgás\na fenekednek súly kell, nem égés",
+          "előbb súlyok, utána lépcsőgép\nnem fordítva",
+          "akkor állj meg, amikor 1-2 ismétlés marad,\nnem amikor elkezd égni",
+          "egyél elég fehérjét\naz izomnak kell miből nőnie",
+          "ne cserélgesd hetente az edzéstervet\nadj neki legalább 8 hetet",
+          "lassan engedd vissza a súlyt\nkontrolláld, ne ejtsd",
+          "bontsd ketté a lábnapot\negy far- és egy combfókuszú napra",
+          "nem leszel véletlenül túl izmos\naz izom évek alatt épül",
+          "ne hagyd ki a felsőtestet\nerős hát mindent jobban mutat",
+          "pihenj 2-3 percet a nehéz sorozatok közt\nnem időt pazarolsz, regenerálódsz",
+          "emelj súlyt, ha könnyű lett\nugyanaz a 10 kg hónapokig nem változtat semmit",
+          "a román felhúzás alulértékelt\ncombhajlító és far egy gyakorlatban",
+          "az alvás is az edzésterv része\na fejlődés a terem után történik",
+          "vigyél tervet\na teremben bóklászás nem edzés",
+          "az utolsó 2 ismétlés számít igazán\nha könnyűek, túl kicsi a súly",
+          "senki nem téged néz\nmindenki a saját sorozatával van elfoglalva"
+        ],
+        appTips: [
+          "írj fel minden sorozatot.\nha a számok nem nőnek, a feneked se fog",
+          "minden sorozatot itt vezetek.\nha múlt héten könnyű volt, emelek",
+          "már nem fejből edzek.\nminden edzésem itt van elmentve",
+          "írd fel, hány ismétlés maradt benned.\nén minden sorozat után itt csinálom",
+          "itt nézem meg a múlt heti súlyokat,\nmielőtt hozzányúlok a kézisúlyzóhoz",
+          "a tervem már a telefonomon van.\nmegnyitom, edzek, felírom"
+        ]
+      },
+      captions: [
+        "Mentsd el a következő lábnapodra",
+        "Melyiket tanultad meg a nehezebb úton? 👇",
+        "Küldd el az edzőtársadnak",
+        "Bárcsak az első napon tudtam volna",
+        "Holnap kezdd az 1. tippel",
+        "Kezdő lányok, ez nektek szól"
+      ],
+      tags: ["#edzés", "#fenékedzés", "#edzőterem"]
+    },
+
+    // ---------------------------------------------------------------- research formats (Dec 2026): story with app on slide 3, quiz, pick one, flags
+    {
+      id: "hu-plato", label: "HU plató sztori", lang: "hu", persona: "hu-guy", recipe: "story",
+      note: "Storytime: stuck on the same weight, the app is the turning point on slide 3 (pattern of the biggest gym-app slideshow accounts)",
+      topics: {
+        "fekvenyomas": {
+          covers: ["6 hónapig ugyanazt a súlyt nyomtam fekve", "80 kg. Fél évig. Minden héten.", "Azt hittem, a genetikám a hibás", "Fél évig nem mozdult a fekvenyomásom"],
+          s1: ["Minden edzésen „mindent beleadtam”\nlegalábbis azt hittem", "Mindig ugyanaz volt:\n3 sorozat, 80 kg, „majd jövő héten több”"],
+          s2: ["Aztán elkezdtem felírni,\nhány ismétlés maradt bennem\nkiderült: mindig 3-4", "Kiderült, hogy minden sorozatnál\n3-4 ismétlés bennem maradt"],
+          s3: ["Ha 3+ marad: jövő héten több súly\nennyi volt a szabály", "Nem keményebben edzettem\nhanem pontosabban"],
+          s4: ["8 héttel később: 90 kg\nugyanannyi edzéssel", "2 hónap múlva megmozdult\nés azóta is megy"],
+          app: ["Ebben vezetem minden sorozatot\nés megmondja, mikor emeljek", "Ez mondja meg, mikor jöhet több súly\nnem a hangulatom"],
+          appAt: 3
+        },
+        "guggolas": {
+          covers: ["Ezért nem nőtt a lábam 1 évig", "Egy évig ugyanazt guggoltam", "A lábnapjaim semmit nem értek. Ezért:"],
+          s1: ["Lábnapon mindig a kényelmes súlyt raktam fel\nés „majd érzésre”"],
+          s2: ["Senki nem mondta, hogy a sorozat végén\n1-2 ismétlésnek kéne maradnia, nem 5-nek"],
+          s3: ["Azóta minden sorozat után beírom,\nhány maradt bennem"],
+          s4: ["3 hónap: +20 kg a guggolásban\nés végre látszik a combomon"],
+          app: ["Ebben írom be,\nhány ismétlés maradt bennem", "Itt látom, mit guggoltam múlt héten\nés mennyit kell ma"],
+          appAt: 3
+        }
+      },
+      captions: ["Neked mennyi ideje nem nőtt a súlyod? 👇", "Ha ez te vagy, mentsd el", "Fél év. Nem viccelek.", "Nem a genetikád a hibás"],
+      pins: ["Neked melyik gyakorlatod ragadt be? 👇", "Hány ismétlés marad benned a végén? Őszintén 👇"],
+      tags: ["#edzés", "#fekvenyomás", "#konditerem"]
+    },
+    {
+      id: "hu-kviz", label: "HU találd ki az RIR-t", lang: "hu", persona: "hu-guy", recipe: "story",
+      note: "Comment-bait quiz: guess how many reps were left, answer on the last photo slide, app last",
+      topics: {
+        "kviz": {
+          covers: ["Szerinted hány ismétlés maradt bennem? 🤔", "Találd ki: ez tényleg a határ volt?", "Csak az igazi edzők találják el mind a hármat"],
+          s1: ["1. sorozat: 100 kg × 8\nlassult az utolsó, de nem állt meg\nszerinted?"],
+          s2: ["2. sorozat: 100 kg × 6\naz utolsó ismétlés 4 másodperc volt\nszerinted?"],
+          s3: ["3. sorozat: 100 kg × 10\nkönnyen ment, beszélgettem közben\nszerinted?"],
+          s4: ["Megoldás:\n1. sorozat: 2 maradt\n2. sorozat: 0 (a határ)\n3. sorozat: 4+ → túl könnyű, jövő héten több"],
+          app: ["Minden sorozat után beírom\nés megmondja, mikor emeljek", "Ezt a számot hívják RIR-nek\nén itt vezetem"]
+        }
+      },
+      captions: ["Hányat találtál el? 👇", "Írd meg a tippjeidet, mielőtt a végére lapozol", "Ezt kevesen találják el elsőre"],
+      pins: ["Írd meg: 1, 2, 3 sorozatra mit tippeltél 👇", "Hányból hányat találtál el? 👇"],
+      tags: ["#edzés", "#konditerem", "#rir"]
+    },
+    {
+      id: "hu-valassz", label: "HU válassz egyet", lang: "hu", persona: "hu-guy", recipe: "story",
+      note: "Pick-one debate slides, the last photo gives the answer, app last",
+      topics: {
+        "valassz": {
+          covers: ["Válassz egyet (nincs rossz válasz… vagy van?)", "Ezen mindig összeveszünk a teremben", "Melyik a jobb? Kommentben döntsük el"],
+          s1: ["3 sorozat teljes kifáradásig\nvagy\n5 sorozat, 2 ismétlés bennhagyva?"],
+          s2: ["nehéz 5-ösök\nvagy\n12-esek, 2 bennhagyva?"],
+          s3: ["heti 3 teljes test\nvagy\nheti 4 felső/alsó?"],
+          s4: ["Az igazság:\nmindkettő működik,\nha hétről hétre közelebb mész a határhoz\nés felírod, hol tartasz"],
+          app: ["Én itt vezetem, hány ismétlés maradt\nígy látom, fejlődök-e", "Bármelyiket választod,\nírd fel minden sorozatodat"]
+        }
+      },
+      captions: ["Te melyiket választod? 👇", "Kommentben döntsük el", "Írd meg a válaszaidat: A vagy B?"],
+      pins: ["Írd meg: A vagy B mind a háromnál 👇"],
+      tags: ["#edzés", "#edzésterv", "#konditerem"]
+    },
+    {
+      id: "en-girl-story", label: "EN gym girl story", lang: "en", persona: "girl", recipe: "story",
+      note: "Storytime on the gym-girl photos: stuck for months, the app is the turning point on slide 3",
+      topics: {
+        "plateau": {
+          covers: ["I hip thrusted the same 60 kg for 6 months", "6 months. same weight. every week.", "I thought my glutes just don't grow", "why my glutes stopped growing (and what fixed it)"],
+          s1: ["every session I thought I was going hard\nI wasn't", "same 3 sets, same 60 kg,\n\"I'll go up next week\""],
+          s2: ["then I started writing down\nhow many reps I had left\nit was always 4 or 5", "turns out I stopped every set\nwith 4-5 reps still in the tank"],
+          s3: ["new rule: 3+ reps left\n= more weight next week", "I didn't train harder\nI trained more honestly"],
+          s4: ["8 weeks later: 80 kg\nsame number of gym days", "my leggings fit different now"],
+          app: ["I log every set here now\nit tells me when to go heavier", "this tells me when to add weight\nnot my mood"],
+          appAt: 3
+        },
+        "shy": {
+          covers: ["how I stopped looking lost at the gym", "gym plan for girls who hate being watched", "shy girl lower day (save this)"],
+          s1: ["I used to walk around the gym\npretending to look for something"],
+          s2: ["now I walk in with a plan on my phone\n4 exercises, one quiet corner"],
+          s3: ["hip thrust 3×8–12\nRomanian deadlift 3×8–10\nleg press 3×10–15\nabduction machine 2×15"],
+          s4: ["after every set I write down\nhow many reps I had left\nthat's it"],
+          app: ["my whole plan is in here\nI open it and I'm not lost anymore", "this is the plan I follow\nno more wandering around"],
+          appAt: 3
+        }
+      },
+      captions: ["anyone else? 👇", "save this for your next leg day", "this one's for the shy girls", "it was never my genetics"],
+      pins: ["what lift are you stuck on? 👇", "be honest, how many reps do you usually leave? 👇"],
+      tags: ["#gymgirl", "#glutes", "#gymtok"]
+    },
+    {
+      id: "en-flags", label: "EN red flags", lang: "en", persona: "girl", recipe: "story",
+      note: "Red flags / green flags in a gym routine, dating language; app on the last slide",
+      topics: {
+        "flags": {
+          covers: ["red flags in your gym routine 🚩", "gym red flags nobody talks about", "if your program does this, run 🚩"],
+          s1: ["🚩 same weight for 3 months\nand you call it \"consistency\""],
+          s2: ["🚩 every set \"to failure\"\nbut you could chat through the last rep"],
+          s3: ["🚩 a new program every week\nbecause TikTok said so"],
+          s4: ["🚩 no deload ever\n\"rest is for the weak\""],
+          s5: ["💚 green flag: you know exactly\nwhat you lifted last week\nand how many reps you had left"],
+          app: ["the green flag lives in my phone\nevery set logged here", "this is my green flag\nit tells me when to add weight"]
+        }
+      },
+      captions: ["which one is you? 🚩", "send this to your gym bestie", "I was all 4 of these", "be honest 👇"],
+      pins: ["which red flag are you? 👇", "add a red flag I missed 👇"],
+      tags: ["#gymgirl", "#gymtok", "#redflags"]
+    },
+    {
+      id: "es-plato", label: "ES estancado", lang: "es", persona: "hu-guy", recipe: "story",
+      note: "Spanish storytime: stuck on the same weight, app on slide 3. App screens are Hungarian until Spanish ones exist.",
+      topics: {
+        "banca": {
+          covers: ["6 meses levantando el mismo peso en banca", "80 kg. Medio año. Cada semana.", "Pensaba que era mi genética"],
+          s1: ["Cada entreno pensaba que lo daba todo\nno era así"],
+          s2: ["Empecé a apuntar cuántas repeticiones\nme quedaban en cada serie\nsiempre 3 o 4"],
+          s3: ["Regla nueva: si quedan 3 o más,\nla semana que viene más peso"],
+          s4: ["8 semanas después: 90 kg\nentrenando los mismos días"],
+          app: ["Aquí apunto cada serie\ny me dice cuándo subir el peso"],
+          appAt: 3
+        }
+      },
+      captions: ["¿Cuánto tiempo llevas estancado? 👇", "Si eres tú, guárdalo", "No es tu genética"],
+      pins: ["¿En qué ejercicio estás estancado? 👇"],
+      tags: ["#gym", "#gymtok", "#pressbanca"]
+    },
+    {
+      id: "es-flags", label: "ES red flags", lang: "es", persona: "girl", recipe: "story",
+      note: "Spanish red flags on the gym-girl photos",
+      topics: {
+        "flags": {
+          covers: ["red flags en tu rutina de gym 🚩", "si tu rutina hace esto, huye 🚩"],
+          s1: ["🚩 el mismo peso durante 3 meses\ny lo llamas \"constancia\""],
+          s2: ["🚩 cada serie \"al fallo\"\npero podrías seguir hablando"],
+          s3: ["🚩 una rutina nueva cada semana"],
+          s4: ["💚 green flag: sabes qué levantaste\nla semana pasada y cuántas\nrepeticiones te quedaban"],
+          app: ["mi green flag está en el móvil\napunto cada serie aquí"]
+        }
+      },
+      captions: ["¿cuál eres tú? 🚩", "mándaselo a tu amiga del gym", "sé sincera 👇"],
+      pins: ["¿qué red flag me faltó? 👇"],
+      tags: ["#gymgirl", "#gymtok", "#redflags"]
     },
 
     // ---------------------------------------------------------------- EN memes
@@ -691,7 +1000,25 @@ window.RIR_DATA = (function () {
         { img: "en_car", text: "sitting in the gym parking lot\nfor 20 minutes before going in" },
         { img: "en_car", text: "me in the car after the gym\nrealizing I forgot what I lifted last week" },
         { img: "pov", text: "6am gym\njust me and my choices" },
-        { img: "back", text: "back day pump\nthat nobody asked to see" }
+        { img: "back", text: "back day pump\nthat nobody asked to see" },
+        { img: "m_dog", text: "my spotter when I say\n\"I got it\" on the 8th rep" },
+        { img: "m_dog", text: "the only gym bro\nwho never skips leg day with me" },
+        { img: "m_dog", text: "\"all you bro\"\n*does not touch the bar*" },
+        { img: "m_cat", text: "me watching someone curl\nin the squat rack" },
+        { img: "m_cat", text: "when someone asks\n\"how many sets you got left?\"" },
+        { img: "m_cat", text: "my face when the program says\n\"add 2.5 kg\"" },
+        { img: "m_sloth", text: "me on my 4th rest day\nin a row" },
+        { img: "m_sloth", text: "my pull-up progress\nafter 6 months" },
+        { img: "m_sloth", text: "\"just hang there, it's good for your back\"" },
+        { img: "m_pug", text: "me after the warm-up set" },
+        { img: "m_pug", text: "my motivation\nthe day after leg day" },
+        { img: "m_pug", text: "the 5 minute ab workout\nminute 2:" },
+        { img: "m_raccoon", text: "me at the gym at 11pm\nbecause I skipped the morning" },
+        { img: "m_raccoon", text: "people who don't put\nthe dumbbells back" },
+        { img: "m_raccoon", text: "when the gym is finally empty" },
+        { img: "m_tortoise", text: "my bench press progress\nbut I'm still showing up" },
+        { img: "m_tortoise", text: "me on the treadmill\nnext to the guy doing sprints" },
+        { img: "m_tortoise", text: "slow progress is still progress" }
       ],
       captions: [
         "tag your gym bro",

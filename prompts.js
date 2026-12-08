@@ -17,7 +17,7 @@ window.RIR_PROMPTS = (function () {
     { id: "back", name: "Back (EN muscles)", base: "An invented man seen only from behind: shirtless, defined natural back and shoulders, short dark hair, black shorts or joggers. Dark, moody gym with a few overhead lights. No face visible.", ref: "back" },
     { id: "pov", name: "POV (tier lists, icebergs, glow-up)", base: "First-person point of view: only the photographer's own hands or legs are visible (black joggers, white sneakers). Dark, mostly black gym so text stays readable.", ref: "pov" },
     { id: "car-guy", name: "Car guy (EN breakup)", base: "An invented man around 22: short light-brown hair, plain grey t-shirt, tired and slightly sad expression, front-camera selfie.", ref: "en_car" },
-    { id: "girl", name: "Gym girl (EN gym girl)", base: "An invented woman in her mid-twenties: dark hair in a low bun, grey sports top, black leggings, black trainers. Face hidden behind the phone or turned away.", ref: "girl_selfie" },
+    { id: "girl", name: "Gym girl (EN, ES, HU)", base: "An invented woman in her mid-twenties: dark hair in a low bun, grey sports top, black leggings, black trainers. Face hidden behind the phone or turned away.", ref: "girl_selfie" },
     { id: "meme", name: "Memes (EN memes, EN ideas)", base: "A funny, realistic photo of an animal in a real commercial gym, as if someone actually caught it on their phone. Bright fluorescent gym lighting.", ref: null }
   ];
 
@@ -66,11 +66,11 @@ window.RIR_PROMPTS = (function () {
     { p: "car-guy", use: "EN breakup", sp: "low", s: "Front-camera selfie in a parked car in the rain, droplets on the window, looking away out of the side window." },
     { p: "car-guy", use: "EN breakup", sp: "low", s: "Front-camera selfie in the car after the gym, slightly sweaty, gym bag on the back seat, small tired smile." },
     // girl
-    { p: "girl", use: "EN gym girl", sp: "top", s: "She does a cable glute kickback, photographed from the side by a friend, mid-rep." },
-    { p: "girl", use: "EN gym girl", sp: "top", s: "She does a dumbbell Romanian deadlift, side view, flat back, face turned down." },
-    { p: "girl", use: "EN gym girl", sp: "mid", s: "Mirror selfie by the cable machines, phone covering her face, water bottle in her other hand." },
-    { p: "girl", use: "EN gym girl", sp: "top", s: "She sits on a leg press machine between sets, side view, looking at her phone." },
-    { p: "girl", use: "EN gym girl", sp: "top", s: "She walks into the gym from behind, gym bag on her shoulder, ponytail, evening light." },
+    { p: "girl", use: "Gym girl EN · ES · HU", sp: "top", s: "She does a cable glute kickback, photographed from the side by a friend, mid-rep." },
+    { p: "girl", use: "Gym girl EN · ES · HU", sp: "top", s: "She does a dumbbell Romanian deadlift, side view, flat back, face turned down." },
+    { p: "girl", use: "Gym girl EN · ES · HU", sp: "mid", s: "Mirror selfie by the cable machines, phone covering her face, water bottle in her other hand." },
+    { p: "girl", use: "Gym girl EN · ES · HU", sp: "top", s: "She sits on a leg press machine between sets, side view, looking at her phone." },
+    { p: "girl", use: "Gym girl EN · ES · HU", sp: "top", s: "She walks into the gym from behind, gym bag on her shoulder, ponytail, evening light." },
     // memes
     { p: "meme", use: "EN memes, EN ideas", sp: "top", s: "A golden retriever standing behind a bench press as if spotting the lifter, very serious face." },
     { p: "meme", use: "EN memes, EN ideas", sp: "top", s: "A cat sitting on the seat of a chest fly machine, looking unimpressed at the camera." },

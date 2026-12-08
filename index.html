@@ -333,8 +333,8 @@ table.fmt td.n, table.fmt th.n { text-align: right; }
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=1796750242"></script>
-<script src="prompts.js?v=1796750242"></script>
+<script src="data.js?v=1796753822"></script>
+<script src="prompts.js?v=1796753822"></script>
 <script>
 (function () {
 "use strict";
@@ -494,9 +494,10 @@ const RECIPES = {
   },
   "en-muscles"(f) {
     const B = f.banks; const n = pick([3, 4]); const ms = shuffle(B.muscles); const apps = shuffle(B.app); const scr = shuffle(screensFor("en"));
-    const pool = cyclePhotos(["hu_flex", "hu_incline", "hu_locker", "hu_bathroom", "back"], n);
-    const slides = [slide(photoBg("back"), [block("covers", pick(B.covers), "classic", 58, 0.47)])];
-    const mus = (i) => slide(photoBg(pool[i].id, pool[i].id === "back" ? 1.15 : pool[i].zoom), [block("muscles", ms[i], "classic", 46, pool[i].id === "back" ? 0.6 : 0.62, { num: true, titleScale: 1.7, maxW: 780 })]);
+    const backs = shuffle(personaImgs("back")); const cov = backs[0];
+    const pool = cyclePhotos(backs.slice(1).concat(shuffle(personaImgs("hu-guy")).slice(0, 4), backs.length > 1 ? [] : [cov]), n);
+    const slides = [slide(photoBg(cov), [block("covers", pick(B.covers), "classic", 58, tyOf(cov, 0.47))])];
+    const mus = (i) => slide(photoBg(pool[i].id, pool[i].id === "back" ? 1.15 : pool[i].zoom), [block("muscles", ms[i], "classic", 46, pool[i].id === "back" ? 0.6 : tyOf(pool[i].id, 0.62), { num: true, titleScale: 1.7, maxW: 780 })]);
     const app = (k) => screenSlide(scr[k % scr.length].id, "app", apps[k], 54);
     slides.push(mus(0), app(0));
     for (let i = 1; i < n; i++) slides.push(mus(i));
@@ -506,13 +507,13 @@ const RECIPES = {
   "en-glowup"(f) {
     const i = rand(Math.min(f.banks.a.length, f.banks.b.length));
     return { slides: [
-      slide(photoBg("pov"), [block("a", f.banks.a[i], "yellow", 64, 0.51)]),
+      (() => { const pv = pick(personaImgs("pov")); return slide(photoBg(pv), [block("a", f.banks.a[i], "yellow", 64, tyOf(pv, 0.51))]); })(),
       slide(heatBg(), [block("b", f.banks.b[i], "yellow", 66, 0.535)])
     ] };
   },
   "en-breakup"(f) {
     return { slides: [
-      slide(photoBg("en_car"), [block("chat", pick(f.banks.chat), "chat", 46, 0.27, { time: pick(f.times) })]),
+      slide(photoBg(pick(personaImgs("car-guy"))), [block("chat", pick(f.banks.chat), "chat", 46, 0.27, { time: pick(f.times) })]),
       slide(heatBg(), [block("heat", pick(f.banks.heat), "classic", 58, 0.535)])
     ] };
   },
@@ -525,15 +526,19 @@ const RECIPES = {
   },
   "en-girl"(f) {
     const B = f.banks; const n = pick([4, 5]); const tips = shuffle(B.tips); const appAt = 1 + rand(n - 1);
-    const ph = cyclePhotos(["girl_hipthrust", "girl_stair", "girl_selfie"], n);
-    const slides = [slide(photoBg("girl_selfie"), [block("covers", pick(B.covers), "classic", 58, 0.6)])];
+    const pool = personaImgs("girl"); const selfies = pool.filter((id) => IMG_BY_ID[id].tags.includes("mirror selfie"));
+    const cover = pick(selfies.length ? selfies : pool); const rest = pool.filter((id) => id !== cover);
+    const ph = cyclePhotos(rest.length ? rest : pool, n);
+    const slides = [slide(photoBg(cover, 1.12), [block("covers", pick(B.covers), "classic", 58, tyOf(cover, 0.6))])];
     let t = 0;
     for (let i = 0; i < n; i++) {
-      if (i === appAt) slides.push(screenSlide(pick(screensFor("en")).id, "appTips", pick(B.appTips), 52, { num: true }));
-      else { const p = ph[t]; const z = p.id === "girl_selfie" ? 1.12 : p.zoom; slides.push(slide(photoBg(p.id, z), [block("tips", tips[t], "classic", 54, tyOf(p.id, 0.55), { num: true })])); t++; }
+      if (i === appAt) slides.push(screenSlide(pick(screensFor(f.lang)).id, "appTips", pick(B.appTips), 52, { num: true }));
+      else { const p = ph[t]; const z = p.zoom; slides.push(slide(photoBg(p.id, z), [block("tips", tips[t], "classic", 54, tyOf(p.id, 0.55), { num: true })])); t++; }
     }
     return { slides };
   },
+  "es-girl"(f) { return RECIPES["en-girl"](f); },
+  "hu-girl"(f) { return RECIPES["en-girl"](f); },
   "en-memes"(f) {
     const ids = [...new Set(f.memes.map((m) => m.img))];
     const memeIds = shuffle(ids.filter((i) => IMG_BY_ID[i] && IMG_BY_ID[i].persona === "meme"));
@@ -572,7 +577,7 @@ const RECIPES = {
   },
   // POV reaction: gym photo + "POV: ..." line, then the phone in hand with the app
   "en-pov"(f) {
-    const ph = pick(["hu_flex", "back", "girl_selfie", "hu_locker", "pov", "hu_bathroom"]);
+    const ph = pick(["hu-guy", "back", "girl", "pov"].flatMap((p) => personaImgs(p)));
     const s = pick(screensFor("en")).id;
     return { slides: [
       slide(photoBg(ph), [block("pov", pick(f.banks.pov), "classic", 60, tyOf(ph, 0.5))]),
@@ -603,14 +608,16 @@ const RECIPES = {
   "hu-rir"(f, o) {
     const topic = topicOf(f, o); const T = f.topics[topic];
     const steps = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"].filter((k) => T[k] && T[k].length);
-    const ph = cyclePhotos(personaImgs("hu-guy"), steps.length + 1);
+    const ph = cyclePhotos(personaImgs(f.persona || "hu-guy"), steps.length + 1);
     const slides = [slide(photoBg(ph[0].id), [block("covers", pick(T.covers), "classic", 58, tyOf(ph[0].id, 0.55))])];
-    steps.forEach((k, i) => slides.push(slide(photoBg(ph[i + 1].id, ph[i + 1].zoom), [block(k, T[k][0], "classic", T[k][0].split("\n").length > 3 ? 42 : 52, tyOf(ph[i + 1].id, 0.55))])));
+    steps.forEach((k, i) => { const tx = pick(T[k]); slides.push(slide(photoBg(ph[i + 1].id, ph[i + 1].zoom), [block(k, tx, "classic", tx.split("\n").length > 3 ? 42 : 52, tyOf(ph[i + 1].id, 0.55))])); });
     const scr = (T.screens || []).filter((id) => SCR_BY_ID[id]);
-    slides.push(screenSlide(scr.length ? pick(scr) : pick(screensFor("hu")).id, "app", pick(T.app), 50));
+    const app = screenSlide(scr.length ? pick(scr) : pick(screensFor(f.lang || "hu")).id, "app", pick(T.app), 50);
+    if (T.appAt && T.appAt < slides.length) slides.splice(T.appAt, 0, app); else slides.push(app);
     return { topic, slides };
   },
   "hu-split"(f, o) { return RECIPES["hu-rir"](f, o); },
+  "story"(f, o) { return RECIPES["hu-rir"](f, o); },
   "hu-blokk"(f, o) { return RECIPES["hu-rir"](f, o); },
   "hu-phone"(f) { return RECIPES["en-phone"](f); },
   "hu-tier"(f, o) { return RECIPES["en-tier"](f, o); },
@@ -626,7 +633,7 @@ function newHashtags(f) {
 function pinsFor(f) { return { pins: f.pins || D.PINS[f.lang] || D.PINS.en, replies: f.replies || D.REPLIES[f.lang] || D.REPLIES.en }; }
 function buildDeck(formatId, opts) {
   const f = FMT_BY_ID[formatId];
-  const r = RECIPES[formatId](f, opts || {});
+  const r = RECIPES[f.recipe || formatId](f, opts || {});
   const pr = pinsFor(f);
   const deck = { formatId, topic: r.topic || null, slides: r.slides, captionRaw: newCaption(f), hashtags: newHashtags(f), part: r.part ? nextPart(formatId) : null,
     hooks: null, hookIdx: 0, logged: {}, pin: pick(pr.pins), reply: pick(pr.replies) };
