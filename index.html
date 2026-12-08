@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="RIR Studio">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>RIR Slide Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" id="ttFont" href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --panel: #151517;
+  --panel-2: #1d1d20;
+  --line: #2a2a2e;
+  --text: #f3f3f4;
+  --muted: #9a9aa2;
+  --faint: #6c6c74;
+  --accent: #FF6A3D;
+  --accent-ink: #1a0a04;
+  --accent-soft: rgba(255, 106, 61, 0.14);
+  --ok: #4fd08a;
+  --warn: #ffb547;
+  --err: #ff5c5c;
+  --radius: 14px;
+  --gut-l: max(16px, env(safe-area-inset-left, 0px));
+  --gut-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 15px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.wrap { max-width: 560px; margin: 0 auto; padding-left: var(--gut-l); padding-right: var(--gut-r); }
+
+/* header + steps */
+header.top { position: sticky; top: 0; z-index: 20; background: rgba(11, 11, 12, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: max(12px, env(safe-area-inset-top, 0px)); padding-bottom: 8px; }
+.brand h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.brand h1 b { color: var(--accent); font-weight: 700; }
+.seg { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+nav.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding-bottom: 10px; }
+nav.steps button { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 8px 4px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+nav.steps button span { color: var(--faint); margin-right: 4px; }
+nav.steps button[aria-current="step"] { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+nav.steps button[aria-current="step"] span { color: var(--accent); }
+
+section.step { display: none; padding-top: 16px; }
+section.step.on { display: block; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin: 18px 0 8px; }
+h2:first-child { margin-top: 0; }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+.chip small { font-size: 10px; font-weight: 700; color: var(--muted); background: var(--panel-2); border-radius: 4px; padding: 1px 4px; letter-spacing: 0.04em; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.chip[aria-pressed="true"] small { color: var(--accent); background: transparent; }
+
+/* buttons */
+.btn { border: 1px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; }
+.btn:active { transform: translateY(1px); }
+.btn.small { padding: 6px 10px; font-size: 13px; min-height: 34px; border-radius: 9px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.big { width: 100%; padding: 16px; font-size: 17px; border-radius: var(--radius); min-height: 56px; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--err); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row.split > * { flex: 1 1 0; }
+
+/* slide row (step 1) */
+.strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 10px; margin: 12px 0 0; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.strip .card { flex: 0 0 auto; width: min(64vw, 250px); scroll-snap-align: center; position: relative; }
+.strip canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: #000; }
+.strip .num { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.6); color: #fff; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 6px; }
+.meta { color: var(--muted); font-size: 13px; margin-top: 10px; }
+.meta b { color: var(--text); font-weight: 600; }
+
+/* thumbs */
+.thumbs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: thin; }
+.thumbs button { flex: 0 0 auto; border: 2px solid transparent; padding: 0; border-radius: 8px; background: #000; overflow: hidden; line-height: 0; }
+.thumbs button[aria-current="true"] { border-color: var(--accent); }
+.thumbs canvas { width: 48px; height: auto; display: block; }
+.thumbs .add { width: 52px; border: 1px dashed var(--line); background: var(--panel); color: var(--muted); font-size: 22px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+
+/* editor */
+.stage { position: relative; display: flex; justify-content: center; margin-top: 6px; }
+.stage canvas { touch-action: none; border-radius: 12px; background: #000; max-width: 100%; height: auto; max-height: 62vh; width: auto; display: block; }
+.stagebar { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+.stagebar .pos { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; margin-top: 12px; }
+.panel h3 { margin: 0 0 8px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.panel h3 small { color: var(--muted); font-weight: 500; }
+textarea, input[type=text], select { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; color: var(--text); }
+textarea { resize: vertical; min-height: 64px; }
+textarea:focus, input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+label.sl { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+label.sl output { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; font-size: 12px; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.styles { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.styles button { border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 700; background: var(--panel-2); }
+.styles button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.sty-classic { color: #fff; text-shadow: 0 0 2px #000, 0 1px 3px #000; }
+.sty-label { background: #fff !important; color: #000; }
+.sty-labelDark { background: #000 !important; color: #fff; }
+.sty-yellow { color: #FFD60A; text-shadow: 0 0 2px #000; }
+.sty-chat { background: #26272a !important; color: #eee; border-radius: 14px !important; }
+.block + .block { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+/* step 3 */
+.grid3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 6px; }
+.grid3 canvas { width: 100%; height: auto; border-radius: 6px; display: block; background: #000; }
+.status { font-size: 13px; margin-top: 8px; color: var(--muted); }
+.status li { margin: 2px 0; }
+.status .ok { color: var(--ok); } .status .warn { color: var(--warn); } .status .err { color: var(--err); }
+.full { display: grid; gap: 12px; margin-top: 10px; }
+.full img { width: 100%; height: auto; border-radius: 10px; display: block; -webkit-touch-callout: default; background: #000; }
+.full figure { margin: 0; }
+.full figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* bottom sheet */
+.sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 50; display: none; }
+.sheet-bg.on { display: block; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 51; max-height: 78vh; background: var(--panel); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; display: none; flex-direction: column; }
+.sheet.on { display: flex; }
+.sheet header { display: flex; justify-content: space-between; align-items: center; padding: 14px var(--gut-r) 10px var(--gut-l); border-bottom: 1px solid var(--line); }
+.sheet header b { font-size: 15px; }
+.sheet .body { overflow-y: auto; padding: 10px var(--gut-r) max(16px, env(safe-area-inset-bottom, 0px)) var(--gut-l); }
+.opt { display: block; width: 100%; text-align: left; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; white-space: pre-line; font-size: 14px; }
+.opt[aria-current="true"] { border-color: var(--accent); }
+.opt-h { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 12px 0 6px; }
+.pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pick button { border: 2px solid transparent; border-radius: 10px; padding: 0; background: #000; overflow: hidden; position: relative; aspect-ratio: 9 / 16; }
+.pick button[aria-current="true"] { border-color: var(--accent); }
+.pick img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pick span { position: absolute; left: 4px; bottom: 4px; right: 4px; font-size: 10px; font-weight: 700; color: #fff; background: rgba(0,0,0,0.65); border-radius: 4px; padding: 2px 4px; text-align: left; }
+.pick .hm { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px; background: repeating-linear-gradient(90deg, #111 0 6px, #555 6px 8px); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(20px, env(safe-area-inset-bottom, 0px)); background: var(--text); color: var(--bg); padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 60; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100vw - 32px); }
+.toast.on { opacity: 1; }
+.loading { color: var(--muted); font-size: 14px; padding: 30px 0; text-align: center; }
+@media (min-width: 720px) { .strip .card { width: 220px; } }
+
+/* hook test */
+.hooks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.hooks button { border: 2px solid transparent; border-radius: 8px; padding: 0; background: #000; overflow: hidden; position: relative; line-height: 0; }
+.hooks button[aria-current="true"] { border-color: var(--accent); }
+.hooks canvas { width: 100%; height: auto; display: block; }
+.hooks b { position: absolute; top: 3px; left: 3px; background: rgba(0,0,0,0.7); color: #fff; font-size: 11px; line-height: 1; border-radius: 4px; padding: 3px 5px; }
+.hooks .done b { background: var(--ok); color: #04160b; }
+.copyline { display: flex; gap: 8px; align-items: flex-start; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; margin-top: 6px; font-size: 14px; }
+.copyline span { flex: 1; white-space: pre-line; }
+.badge { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--ok); background: rgba(79,208,138,0.12); border-radius: 5px; padding: 1px 5px; }
+
+/* tracker */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat small { color: var(--muted); font-size: 12px; }
+table.fmt { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.fmt th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+table.fmt td { padding: 7px 4px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+table.fmt td.n, table.fmt th.n { text-align: right; }
+.win { display: flex; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; margin-bottom: 6px; }
+.win div { flex: 1; min-width: 0; }
+.win p { margin: 0; font-size: 14px; white-space: pre-line; }
+.win small { color: var(--muted); font-size: 12px; }
+.post { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.post.due { border-color: var(--warn); }
+.post .ph { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.post .ph b { color: var(--text); font-weight: 600; }
+.post p { margin: 4px 0 8px; font-size: 14px; white-space: pre-line; }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.nums label { font-size: 11px; color: var(--muted); display: grid; gap: 2px; }
+.nums input { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 6px; color: var(--text); font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); font-size: 14px; text-align: center; padding: 18px 8px; border: 1px dashed var(--line); border-radius: 12px; }
+</style>
+
+<style>body{padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1><b>RIR</b> Slide Studio</h1>
+      <div class="seg" role="group" aria-label="Frame">
+        <button type="button" data-aspect="9:16" aria-pressed="true">9:16</button>
+        <button type="button" data-aspect="4:5" aria-pressed="false">4:5</button>
+      </div>
+    </div>
+    <nav class="steps" aria-label="Steps">
+      <button type="button" data-step="1" aria-current="step"><span>1</span>Slides</button>
+      <button type="button" data-step="2"><span>2</span>Edit</button>
+      <button type="button" data-step="3"><span>3</span>Post</button>
+      <button type="button" data-step="4"><span>4</span>Tracker</button>
+      <button type="button" data-step="5"><span>5</span>Photos</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- STEP 1 -->
+  <section class="step on" id="step1">
+    <h2>Account / format</h2>
+    <div class="chips" id="fmtChips"></div>
+    <p class="hint" id="fmtNote"></p>
+    <div style="margin-top:14px"><button type="button" class="btn primary big" id="newBtn">New slideshow</button></div>
+    <div class="strip" id="strip1"><div class="loading">Loading fonts and images…</div></div>
+    <div class="meta" id="meta1"></div>
+    <div class="row split" style="margin-top:12px">
+      <button type="button" class="btn" data-go="2">Edit slides</button>
+      <button type="button" class="btn" data-go="3">Caption &amp; save</button>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="step2">
+    <div class="thumbs" id="thumbs2"></div>
+    <div class="stage"><canvas id="stage" aria-label="Slide preview. Drag text to move it, drag elsewhere to move the image."></canvas></div>
+    <div class="stagebar">
+      <button type="button" class="btn small" id="prevBtn">‹ Prev</button>
+      <span class="pos" id="posLbl">1 / 1</span>
+      <button type="button" class="btn small" id="nextBtn">Next ›</button>
+    </div>
+    <div class="row" style="margin-top:8px; justify-content:space-between">
+      <label class="check"><input type="checkbox" id="safeChk" checked> Show safe area</label>
+      <span class="hint" style="margin:0">Drag text to move it</span>
+    </div>
+
+    <div class="panel" id="bgPanel"></div>
+    <div class="panel" id="textPanel"></div>
+    <div class="panel">
+      <h3>Slide</h3>
+      <div class="row">
+        <button type="button" class="btn small" id="addSlideBtn">+ Add slide</button>
+        <button type="button" class="btn small" id="dupSlideBtn">Duplicate</button>
+        <button type="button" class="btn small" id="moveLBtn">Move earlier</button>
+        <button type="button" class="btn small danger" id="delSlideBtn">Delete slide</button>
+      </div>
+    </div>
+    <div class="row split" style="margin-top:14px">
+      <button type="button" class="btn" data-go="1">‹ Slideshow</button>
+      <button type="button" class="btn primary" data-go="3">Caption &amp; save ›</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="step3">
+    <div class="grid3" id="grid3"></div>
+    <div class="panel" id="hookPanel">
+      <h3>Hook test <small>same slides, 5 different first slides</small></h3>
+      <div class="hooks" id="hookGrid"></div>
+      <p class="hint">Post one version a day. Log each one, add its views after 2 days, and the Tracker shows which hook won. Green = already logged.</p>
+    </div>
+    <div class="row" id="partRow" style="margin-top:12px" hidden>
+      <label class="sl" style="grid-template-columns:92px 90px 1fr;margin:0">Part number <input type="text" inputmode="numeric" id="partInp" aria-label="Part number"><span class="hint" style="margin:0">counts up from your logged posts</span></label>
+    </div>
+    <h2>TikTok caption</h2>
+    <textarea id="capTxt" rows="3"></textarea>
+    <div class="row" style="margin-top:6px"><button type="button" class="btn small" id="capRegen">Regenerate</button></div>
+    <h2>Hashtags</h2>
+    <textarea id="tagTxt" rows="2"></textarea>
+    <div class="row" style="margin-top:6px"><button type="button" class="btn small" id="tagRegen">Regenerate</button></div>
+    <div class="row split" style="margin-top:16px">
+      <button type="button" class="btn primary" id="saveBtn" hidden>Save all images</button>
+      <button type="button" class="btn" id="copyBtn">Copy caption</button>
+    </div>
+    <ul class="status" id="saveStatus" hidden></ul>
+    <h2>After posting</h2>
+    <div class="copyline"><span id="soundTip"></span></div>
+    <div class="copyline"><span><b>Pin this comment</b><br><span id="pinTxt"></span></span><button type="button" class="btn small" id="pinCopy">Copy</button></div>
+    <div class="copyline"><span><b>Reply to "what app?"</b><br><span id="replyTxt"></span></span><button type="button" class="btn small" id="replyCopy">Copy</button></div>
+    <div class="row split" style="margin-top:10px">
+      <button type="button" class="btn primary" id="logBtn">Log this post</button>
+      <button type="button" class="btn" data-go="4">Tracker ›</button>
+    </div>
+    <h2>Full-size slides</h2>
+    <p class="hint" id="fullHint">Long-press an image to save it to Photos (right-click → Save image on a computer).</p>
+    <div class="full" id="fullImgs"></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" id="step4">
+    <p class="hint" id="trkMode" style="margin:0 0 10px"></p>
+    <div class="stats" id="trkStats"></div>
+    <h2>Hooks that won</h2>
+    <div id="trkWins"></div>
+    <h2>By format</h2>
+    <div id="trkFmt"></div>
+    <h2>Posts</h2>
+    <div class="chips" id="trkFilter" style="margin-bottom:10px"></div>
+    <div id="trkList"></div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" id="step5">
+    <p class="hint" style="margin:0 0 10px">Prompts for new background photos. Paste one into Gemini (or any image tool), save the result and send it to Izsák to add to the studio. For the same person every time, attach one of that persona's photos below as a reference. Invented people only: never attach a photo of a real person.</p>
+    <div class="chips" id="phPersona"></div>
+    <div class="panel" id="phBase"></div>
+    <div class="chips" id="phUse" style="margin-top:12px"></div>
+    <div class="row split" style="margin-top:10px">
+      <label class="check"><input type="checkbox" id="phRef" checked> I attach a reference photo</label>
+      <button type="button" class="btn small" id="phAll">Copy all shown</button>
+    </div>
+    <div id="phList"></div>
+  </section>
+</main>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <header><b id="sheetTitle">Pick</b><button type="button" class="btn small ghost" id="sheetClose">Close</button></header>
+  <div class="body" id="sheetBody"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js?v=1796750242"></script>
+<script src="prompts.js?v=1796750242"></script>
+<script>
+(function () {
+"use strict";
+const D = window.RIR_DATA;
+const W = 1080;
+let H = 1920;
+const FONT_STACK = '"TikTok Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+const STYLES = [
+  { id: "classic", name: "Classic" },
+  { id: "label", name: "Label" },
+  { id: "labelDark", name: "Label dark" },
+  { id: "yellow", name: "Yellow" },
+  { id: "chat", name: "Chat" },
+  { id: "poster", name: "Poster" }
+];
+const TIER_COLORS = ["#FF7F7F", "#FFBF7F", "#FFDF7F", "#FFFF7F", "#BFFF7F"];
+const TIER_ROWS = ["S", "A", "B", "C", "D"];
+// tier list geometry (fractions of the frame height) and the text column centre
+const TIER_TOP = 0.205, TIER_BOT = 0.795, TIER_TX = 572 / 1080;
+const tierRowY = (i) => TIER_TOP + (i + 0.5) * (TIER_BOT - TIER_TOP) / 5;
+const ICE_LEVELS = [0.258, 0.40, 0.53, 0.655, 0.765];
+const $ = (s) => document.querySelector(s);
+const el = (tag, props, kids) => {
+  const e = document.createElement(tag);
+  if (props) for (const k in props) {
+    if (k === "class") e.className = props[k];
+    else if (k === "text") e.textContent = props[k];
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), props[k]);
+    else if (k in e && typeof props[k] !== "string") e[k] = props[k];
+    else e.setAttribute(k, props[k]);
+  }
+  (kids || []).forEach((c) => c != null && e.append(c));
+  return e;
+};
+
+/* ---------------------------------------------------------------- utils */
+const rand = (n) => Math.floor(Math.random() * n);
+const pick = (a) => a[rand(a.length)];
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+let uid = 1;
+const nid = () => "b" + (uid++);
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2200); }
+
+const IMG_BY_ID = Object.fromEntries(D.IMAGES.map((i) => [i.id, i]));
+const SCR_BY_ID = Object.fromEntries(D.SCREENS.map((s) => [s.id, s]));
+const FMT_BY_ID = Object.fromEntries(D.FORMATS.map((f) => [f.id, f]));
+
+/* ---------------------------------------------------------------- image loading
+   fetch -> blob -> object URL keeps the canvas untainted (export works) on any host; file:// falls back to <img>. */
+const IMGS = {};
+function loadImage(src) {
+  if (IMGS[src]) return IMGS[src];
+  const viaImg = (u) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("image " + src)); im.src = u; });
+  IMGS[src] = fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then((b) => viaImg(URL.createObjectURL(b)))
+    .catch(() => viaImg(src));
+  IMGS[src].then((im) => { IMGS[src].img = im; }, () => {});
+  return IMGS[src];
+}
+const imgNow = (src) => (IMGS[src] && IMGS[src].img) || null;
+function bgSources(bg) {
+  if (bg.type === "photo") return [IMG_BY_ID[bg.img] ? IMG_BY_ID[bg.img].file : null];
+  if (bg.type === "screen") return [SCR_BY_ID[bg.screen] && SCR_BY_ID[bg.screen].file];
+  if (bg.type === "hand") return [SCR_BY_ID[bg.screen] && SCR_BY_ID[bg.screen].hand];
+  if (bg.type === "heatmap") return [D.WORDMARK];
+  return [];
+}
+function ensureDeckImages(deck) {
+  const srcs = new Set();
+  deck.slides.forEach((s) => bgSources(s.bg).forEach((x) => x && srcs.add(x)));
+  return Promise.all([...srcs].map((s) => loadImage(s).catch(() => null)));
+}
+
+/* ---------------------------------------------------------------- fonts */
+function sheetLoaded() {
+  const link = document.getElementById("ttFont");
+  if (!link || link.sheet) return Promise.resolve();
+  return new Promise((r) => { link.addEventListener("load", r); link.addEventListener("error", r); setTimeout(r, 4000); });
+}
+async function fontsReady() {
+  await sheetLoaded();   // @font-face rules must exist before fonts.load can fetch anything
+  if (!document.fonts || !document.fonts.load) return;
+  const sample = "AaÁáŐőŰűÉé•0123";
+  const loads = ["400", "500", "600", "700", "800"].map((w) => document.fonts.load(`${w} 48px "TikTok Sans"`, sample));
+  await Promise.race([Promise.all(loads), new Promise((r) => setTimeout(r, 5000))]).catch(() => {});
+}
+
+/* ---------------------------------------------------------------- text banks */
+function fmtOf(deck) { return FMT_BY_ID[deck.formatId]; }
+function bankItems(deck, key) {
+  const f = fmtOf(deck);
+  if (key && key.startsWith("meme:")) { const img = key.slice(5); return f.memes ? f.memes.filter((m) => m.img === img).map((m) => m.text) : []; }
+  if (f.topics) { const t = f.topics[deck.topic] || Object.values(f.topics)[0]; return (t[key] || []).slice(); }
+  return (f.banks && f.banks[key]) ? f.banks[key].slice() : [];
+}
+// groups for the List sheet: current bank first, then related banks
+function bankGroups(deck, key) {
+  const f = fmtOf(deck); const out = [];
+  if (key && key.startsWith("meme:")) {
+    const cur = key.slice(5);
+    const ids = [cur, ...new Set(f.memes.map((m) => m.img).filter((i) => i !== cur))];
+    ids.forEach((id) => out.push({ title: id === cur ? "For this image" : "For " + id, items: f.memes.filter((m) => m.img === id).map((m) => m.text) }));
+    return out;
+  }
+  if (f.topics) {
+    const names = [deck.topic, ...Object.keys(f.topics).filter((t) => t !== deck.topic)];
+    names.forEach((t) => f.topics[t][key] && out.push({ title: "Topic: " + t, items: f.topics[t][key] }));
+    return out;
+  }
+  if (f.banks && f.banks[key]) out.push({ title: "", items: f.banks[key] });
+  return out;
+}
+const BANK_LABEL = { covers: "Hook", tips: "Tip", appTips: "App tip", muscles: "Muscle", app: "App line", a: "Line 1", b: "Line 2", chat: "Message", heat: "Caption", hook: "Hook", explain: "App line",
+  title: "Hook", pic: "Placeholder", pov: "POV line", S: "S tier", A: "A tier", B: "B tier", C: "C tier", D: "D tier",
+  s1: "Slide 2", s2: "Slide 3", s3: "Slide 4", s4: "Slide 5", s5: "Slide 6", s6: "Slide 7", s7: "Slide 8", s8: "Slide 9", l0: "Level 1 (surface)", l1: "Level 2", l2: "Level 3", l3: "Level 4", l4: "Level 5 (deepest)" };
+// the bank that holds the first-slide hook, per format (hook test + tracker)
+function hookBlock(deck) { const s = deck.slides[0]; return s ? (s.blocks.find((b) => b.bank && (b.bank === "covers" || b.bank === "hook" || b.bank === "a" || b.bank === "title" || b.bank === "chat" || b.bank === "pov" || b.bank.startsWith("meme:"))) || s.blocks[0]) : null; }
+
+/* ---------------------------------------------------------------- deck building */
+function block(bank, text, style, size, y, extra) {
+  return Object.assign({ id: nid(), bank, text, style, size, y }, extra || {});
+}
+function photoBg(id, zoom, dim) { return { type: "photo", img: id, zoom: zoom || 1, dx: 0, dy: 0, dim: dim || 0 }; }
+function solidBg(color) { return { type: "solid", color: color || "#000000" }; }
+function slide(bg, blocks) { return { id: nid(), bg, blocks, scale: 1 }; }
+function tyOf(id, fallback) { return IMG_BY_ID[id] ? IMG_BY_ID[id].ty : fallback; }
+function screensFor(lang) { const own = D.SCREENS.filter((s) => s.lang === lang); return own.length ? own : D.SCREENS; }
+function screenSlide(id, bank, text, size, extra) {
+  const sc = SCR_BY_ID[id] || {};
+  return slide({ type: "screen", screen: id, zoom: 1, dx: 0, dy: 0 }, [block(bank, text, sc.style || "classic", size, sc.ty || 0.74, extra)]);
+}
+function personaImgs(p) { return D.IMAGES.filter((i) => i.persona === p).map((i) => i.id); }
+function cyclePhotos(ids, n) { const s = shuffle(ids); const out = []; for (let i = 0; i < n; i++) out.push({ id: s[i % s.length], zoom: i >= s.length ? 1.15 : 1 }); return out; }
+function heatBg() {
+  const now = new Date(); const m = now.getMonth();
+  return { type: "heatmap", seed: rand(1e9), denseMonth: clamp(rand(Math.max(1, m - 1)) + 1, 1, 11), zoom: 1, dx: 0, dy: 0 };
+}
+
+const RECIPES = {
+  "hu-tips"(f, o) {
+    const topic = topicOf(f, o); const T = f.topics[topic];
+    const n = pick([3, 4]); const ph = cyclePhotos(personaImgs("hu-guy"), n + 1); const tips = shuffle(T.tips);
+    const slides = [slide(photoBg(ph[0].id), [block("covers", pick(T.covers), "classic", 58, tyOf(ph[0].id, 0.5))])];
+    for (let i = 0; i < n; i++) slides.push(slide(photoBg(ph[i + 1].id, ph[i + 1].zoom), [block("tips", tips[i], "classic", 54, tyOf(ph[i + 1].id, 0.55), { num: true })]));
+    return { topic, slides };
+  },
+  "hu-soha"(f) {
+    const B = f.banks; const n = pick([4, 4, 5]); const ph = cyclePhotos(personaImgs("hu-guy"), n); const tips = shuffle(B.tips);
+    const slides = [slide(photoBg(ph[0].id), [block("covers", pick(B.covers), "classic", 58, tyOf(ph[0].id, 0.6))])];
+    for (let i = 0; i < n - 1; i++) slides.push(slide(photoBg(ph[i + 1].id, ph[i + 1].zoom), [block("tips", tips[i], "classic", 54, tyOf(ph[i + 1].id, 0.55), { num: true })]));
+    slides.push(screenSlide(pick(screensFor("hu")).id, "appTips", pick(B.appTips), 52, { num: true }));
+    return { slides };
+  },
+  "en-muscles"(f) {
+    const B = f.banks; const n = pick([3, 4]); const ms = shuffle(B.muscles); const apps = shuffle(B.app); const scr = shuffle(screensFor("en"));
+    const pool = cyclePhotos(["hu_flex", "hu_incline", "hu_locker", "hu_bathroom", "back"], n);
+    const slides = [slide(photoBg("back"), [block("covers", pick(B.covers), "classic", 58, 0.47)])];
+    const mus = (i) => slide(photoBg(pool[i].id, pool[i].id === "back" ? 1.15 : pool[i].zoom), [block("muscles", ms[i], "classic", 46, pool[i].id === "back" ? 0.6 : 0.62, { num: true, titleScale: 1.7, maxW: 780 })]);
+    const app = (k) => screenSlide(scr[k % scr.length].id, "app", apps[k], 54);
+    slides.push(mus(0), app(0));
+    for (let i = 1; i < n; i++) slides.push(mus(i));
+    if (n === 4) slides.splice(4, 0, app(1));
+    return { slides };
+  },
+  "en-glowup"(f) {
+    const i = rand(Math.min(f.banks.a.length, f.banks.b.length));
+    return { slides: [
+      slide(photoBg("pov"), [block("a", f.banks.a[i], "yellow", 64, 0.51)]),
+      slide(heatBg(), [block("b", f.banks.b[i], "yellow", 66, 0.535)])
+    ] };
+  },
+  "en-breakup"(f) {
+    return { slides: [
+      slide(photoBg("en_car"), [block("chat", pick(f.banks.chat), "chat", 46, 0.27, { time: pick(f.times) })]),
+      slide(heatBg(), [block("heat", pick(f.banks.heat), "classic", 58, 0.535)])
+    ] };
+  },
+  "en-phone"(f) {
+    const s = pick(screensFor(f.lang)).id;
+    return { slides: [
+      slide({ type: "hand", screen: s, zoom: 1, dx: 0, dy: 0 }, [block("hook", pick(f.banks.hook), "classic", 62, 0.72)]),
+      screenSlide(s, "explain", pick(f.banks.explain), 54)
+    ] };
+  },
+  "en-girl"(f) {
+    const B = f.banks; const n = pick([4, 5]); const tips = shuffle(B.tips); const appAt = 1 + rand(n - 1);
+    const ph = cyclePhotos(["girl_hipthrust", "girl_stair", "girl_selfie"], n);
+    const slides = [slide(photoBg("girl_selfie"), [block("covers", pick(B.covers), "classic", 58, 0.6)])];
+    let t = 0;
+    for (let i = 0; i < n; i++) {
+      if (i === appAt) slides.push(screenSlide(pick(screensFor("en")).id, "appTips", pick(B.appTips), 52, { num: true }));
+      else { const p = ph[t]; const z = p.id === "girl_selfie" ? 1.12 : p.zoom; slides.push(slide(photoBg(p.id, z), [block("tips", tips[t], "classic", 54, tyOf(p.id, 0.55), { num: true })])); t++; }
+    }
+    return { slides };
+  },
+  "en-memes"(f) {
+    const ids = [...new Set(f.memes.map((m) => m.img))];
+    const memeIds = shuffle(ids.filter((i) => IMG_BY_ID[i] && IMG_BY_ID[i].persona === "meme"));
+    const others = shuffle(ids.filter((i) => !memeIds.includes(i)));
+    const n = pick([3, 4]); const chosen = memeIds.slice(0, n);
+    if (chosen.length < n) chosen.push(...others.slice(0, n - chosen.length));
+    return { slides: chosen.map((id) => slide(photoBg(id), [block("meme:" + id, pick(f.memes.filter((m) => m.img === id)).text, "classic", 60, tyOf(id, 0.25))])) };
+  },
+  // "Gym progress slideshow ideas (Part N)": black cover, then template slide + "Picture N" placeholder pairs
+  "en-ideas"(f) {
+    const ids = shuffle([...new Set(f.memes.map((m) => m.img))]).filter((i) => IMG_BY_ID[i]);
+    const n = pick([3, 4]);
+    const slides = [slide(solidBg("#000000"), [block("covers", pick(f.banks.covers), "classic", 66, 0.46)])];
+    ids.slice(0, n).forEach((id) => {
+      slides.push(slide(photoBg(id), [block("meme:" + id, pick(f.memes.filter((m) => m.img === id)).text, "classic", 58, tyOf(id, 0.3))]));
+      slides.push(slide(solidBg("#000000"), [block("pic", f.banks.pic[0], "classic", 68, 0.5, { pic: true })]));
+    });
+    return { slides, part: true };
+  },
+  // iceberg: one drawn iceberg slide with 5 depth levels, then the app screen for the deepest level
+  "en-iceberg"(f) {
+    const B = f.banks;
+    const lv = (k) => pick(B[k]);
+    const ice = slide({ type: "iceberg" }, [block("title", pick(B.title), "label", 56, 0.115)]
+      .concat(ICE_LEVELS.map((y, i) => block("l" + i, lv("l" + i), i === 0 ? "labelDark" : "classic", i === 0 ? 40 : 46, y, { maxW: 880 }))));
+    return { slides: [ice, screenSlide(pick(screensFor(f.lang)).id, "app", pick(B.app), 52)] };
+  },
+  // tier list: S-D rows drawn, one text block per row; the tracking topic ends on the app
+  "en-tier"(f, o) {
+    const topic = topicOf(f, o); const T = f.topics[topic];
+    const tl = slide({ type: "tier" }, [block("title", pick(T.title), "classic", 58, 0.12)]
+      .concat(TIER_ROWS.map((r, i) => block(r, pick(T[r]), "classic", 48, tierRowY(i), { x: TIER_TX, maxW: 700 }))));
+    const slides = [tl];
+    if (T.app) slides.push(screenSlide(pick(screensFor(f.lang)).id, "app", pick(T.app), 54));
+    return { topic, slides };
+  },
+  // POV reaction: gym photo + "POV: ..." line, then the phone in hand with the app
+  "en-pov"(f) {
+    const ph = pick(["hu_flex", "back", "girl_selfie", "hu_locker", "pov", "hu_bathroom"]);
+    const s = pick(screensFor("en")).id;
+    return { slides: [
+      slide(photoBg(ph), [block("pov", pick(f.banks.pov), "classic", 60, tyOf(ph, 0.5))]),
+      slide({ type: "hand", screen: s, zoom: 1, dx: 0, dy: 0 }, [block("explain", pick(f.banks.explain), "classic", 54, 0.74)])
+    ] };
+  },
+  // Spanish: poster cover on a darkened photo, numbered tips, one app tip
+  "es-tips"(f) {
+    const B = f.banks; const n = pick([4, 5]); const tips = shuffle(B.tips); const appAt = 2 + rand(n - 2);
+    const ph = cyclePhotos(personaImgs("hu-guy").concat(["back"]), n + 1);
+    const slides = [slide(photoBg(ph[0].id, 1, 0.45), [block("covers", pick(B.covers), "poster", 84, 0.48)])];
+    let t = 0;
+    for (let i = 0; i < n; i++) {
+      if (i === appAt) slides.push(screenSlide(pick(screensFor("es")).id, "appTips", pick(B.appTips), 52, { num: true }));
+      else { const p = ph[t + 1]; slides.push(slide(photoBg(p.id, p.zoom), [block("tips", tips[t], "classic", 54, tyOf(p.id, 0.55), { num: true })])); t++; }
+    }
+    return { slides };
+  },
+  "es-errores"(f) {
+    const B = f.banks; const n = pick([4, 5]); const ph = cyclePhotos(personaImgs("hu-guy"), n); const tips = shuffle(B.tips);
+    const slides = [slide(photoBg(ph[0].id), [block("covers", pick(B.covers), "classic", 58, tyOf(ph[0].id, 0.6))])];
+    for (let i = 0; i < n - 1; i++) slides.push(slide(photoBg(ph[i + 1].id, ph[i + 1].zoom), [block("tips", tips[i], "classic", 54, tyOf(ph[i + 1].id, 0.55), { num: true })]));
+    slides.push(screenSlide(pick(screensFor("es")).id, "appTips", pick(B.appTips), 52, { num: true }));
+    return { slides };
+  },
+  "es-glowup"(f) { return RECIPES["en-glowup"](f); },
+  // HU RIR explainer: one ordered story per topic (cover, s1..s4 in order), last slide on the app
+  "hu-rir"(f, o) {
+    const topic = topicOf(f, o); const T = f.topics[topic];
+    const steps = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"].filter((k) => T[k] && T[k].length);
+    const ph = cyclePhotos(personaImgs("hu-guy"), steps.length + 1);
+    const slides = [slide(photoBg(ph[0].id), [block("covers", pick(T.covers), "classic", 58, tyOf(ph[0].id, 0.55))])];
+    steps.forEach((k, i) => slides.push(slide(photoBg(ph[i + 1].id, ph[i + 1].zoom), [block(k, T[k][0], "classic", T[k][0].split("\n").length > 3 ? 42 : 52, tyOf(ph[i + 1].id, 0.55))])));
+    const scr = (T.screens || []).filter((id) => SCR_BY_ID[id]);
+    slides.push(screenSlide(scr.length ? pick(scr) : pick(screensFor("hu")).id, "app", pick(T.app), 50));
+    return { topic, slides };
+  },
+  "hu-split"(f, o) { return RECIPES["hu-rir"](f, o); },
+  "hu-blokk"(f, o) { return RECIPES["hu-rir"](f, o); },
+  "hu-phone"(f) { return RECIPES["en-phone"](f); },
+  "hu-tier"(f, o) { return RECIPES["en-tier"](f, o); },
+  "hu-iceberg"(f) { return RECIPES["en-iceberg"](f); }
+};
+
+function fillVars(deck, s) { return String(s || "").replace(/\{part\}/g, String(deck.part || 1)); }
+function newCaption(f, avoid) { const c = f.captions.filter((x) => x !== avoid); return pick(c.length ? c : f.captions); }
+function newHashtags(f) {
+  const pool = shuffle(D.HASHTAGS[f.lang].filter((t) => !f.tags.includes(t)));
+  return [...f.tags, ...pool.slice(0, 2)].join(" ");
+}
+function pinsFor(f) { return { pins: f.pins || D.PINS[f.lang] || D.PINS.en, replies: f.replies || D.REPLIES[f.lang] || D.REPLIES.en }; }
+function buildDeck(formatId, opts) {
+  const f = FMT_BY_ID[formatId];
+  const r = RECIPES[formatId](f, opts || {});
+  const pr = pinsFor(f);
+  const deck = { formatId, topic: r.topic || null, slides: r.slides, captionRaw: newCaption(f), hashtags: newHashtags(f), part: r.part ? nextPart(formatId) : null,
+    hooks: null, hookIdx: 0, logged: {}, pin: pick(pr.pins), reply: pick(pr.replies) };
+  deck.caption = fillVars(deck, deck.captionRaw);
+  return deck;
+}
+const topicOf = (f, opts) => (opts && opts.topic && f.topics[opts.topic]) ? opts.topic : pick(Object.keys(f.topics));
+
+/* ---------------------------------------------------------------- text helpers */
+const EMO = /(\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier}|‍\p{Extended_Pictographic}️?)*)/u;
+function segments(s) { return s.split(EMO).filter((x) => x !== "").map((t) => ({ t, e: EMO.test(t) && /^\p{Extended_Pictographic}/u.test(t) })); }
+function fontOf(weight, size) { return `${weight} ${Math.round(size)}px ${FONT_STACK}`; }
+const plain = (s) => s.replace(/\*/g, "");
+function wrapPara(ctx, para, maxW) {
+  const words = para.split(" "); const out = []; let line = "";
+  for (const w of words) {
+    const t = line ? line + " " + w : w;
+    if (!line || ctx.measureText(plain(t)).width <= maxW) line = t; else { out.push(line); line = w; }
+  }
+  out.push(line);
+  return out;
+}
+function displayText(deck, sl, b) {
+  let t = b.text || "";
+  const count = deck.slides.reduce((n, s) => n + s.blocks.filter((x) => x.num).length, 0);
+  t = t.replace(/\{n\}/g, String(count)).replace(/\{part\}/g, String(deck.part || 1));
+  if (b.pic) {
+    let k = 0, idx = 0;
+    for (const s of deck.slides) for (const x of s.blocks) { if (x.pic) { k++; if (x === b) idx = k; } }
+    t = t.replace(/\{pic\}/g, String(idx));
+  }
+  if (b.num) {
+    let k = 0, idx = 0;
+    for (const s of deck.slides) for (const x of s.blocks) { if (x.num) { k++; if (x === b) idx = k; } }
+    t = idx + ". " + t;
+  }
+  return t;
+}
+function safeArea() { return H === 1920 ? { l: 60, r: W - 140, t: 160, b: H - 380 } : { l: 70, r: W - 70, t: 80, b: H - 80 }; }
+
+/* layout: returns lines with font sizes, and the total height */
+function layoutBlock(ctx, txt, b, scale) {
+  const S = safeArea();
+  const st = b.style;
+  const size = b.size * scale;
+  if (st === "poster") txt = txt.toUpperCase();
+  const weight = st === "chat" ? 400 : (st === "label" || st === "labelDark") ? 700 : st === "poster" ? 800 : 600;
+  const lhK = st === "chat" ? 1.28 : (st === "label" || st === "labelDark") ? 1.3 : st === "poster" ? 1.08 : 1.22;
+  const padX = (st === "label" || st === "labelDark") ? size * 0.4 : 0;
+  let maxW = Math.min(b.maxW || 9999, S.r - S.l) - padX * 2;
+  if (st === "chat") maxW = Math.min(maxW, 700);
+  const lines = [];
+  txt.split("\n").forEach((para, pi) => {
+    const sz = (pi === 0 && b.titleScale) ? size * b.titleScale : size;
+    const wt = (pi === 0 && b.titleScale) ? 700 : weight;
+    ctx.font = fontOf(wt, sz);
+    const parts = para.trim() === "" && st !== "chat" ? [""] : wrapPara(ctx, para, maxW);
+    parts.forEach((p) => { ctx.font = fontOf(wt, sz); lines.push({ t: p, size: sz, weight: wt, w: ctx.measureText(plain(p)).width, lh: sz * lhK }); });
+  });
+  const h = lines.reduce((a, l) => a + l.lh, 0);
+  return { lines, h, size, weight, padX };
+}
+function drawSegs(ctx, line, x, y, mode) {
+  // mode: "stroke" (text only, no emoji) | "fill"
+  let cx = x;
+  for (const sg of segments(line)) {
+    const w = ctx.measureText(sg.t).width;
+    if (mode === "stroke") { if (!sg.e) ctx.strokeText(sg.t, cx, y); }
+    else ctx.fillText(sg.t, cx, y);
+    cx += w;
+  }
+}
+function capHeight(ctx) { const m = ctx.measureText("H"); return m.actualBoundingBoxAscent || 0; }
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+}
+
+/* draw one text block, returns its box in frame px */
+function drawBlock(ctx, deck, sl, b) {
+  const S = safeArea();
+  const txt = displayText(deck, sl, b);
+  if (!txt.trim() && b.style !== "chat") return null;
+  const L = layoutBlock(ctx, txt, b, sl.scale || 1);
+  const cx = b.x != null ? b.x * W : (S.l + S.r) / 2;
+  let boxH = L.h, boxW = Math.max(...L.lines.map((l) => l.w)) + L.padX * 2;
+  let chat = null;
+  if (b.style === "chat") {
+    const ts = L.size * 0.64, pad = L.size * 0.62;
+    ctx.font = fontOf(400, ts); const tw = ctx.measureText(b.time || "").width;
+    const last = L.lines[L.lines.length - 1];
+    const fitsOnLast = last.w + tw + L.size * 0.7 <= 700;
+    const innerW = Math.max(...L.lines.map((l) => l.w), fitsOnLast ? last.w + tw + L.size * 0.7 : tw);
+    const innerH = L.h + (fitsOnLast ? 0 : ts * 1.3);
+    chat = { ts, pad, tw, innerW, innerH, fitsOnLast, frame: L.size * 0.48 };
+    boxW = innerW + pad * 2 + chat.frame * 2; boxH = innerH + pad * 1.5 + chat.frame * 2;
+  }
+  // keep inside the safe area
+  const cy = clamp(b.y * H, S.t + boxH / 2, S.b - boxH / 2);
+  b.y = cy / H;
+  const top = cy - boxH / 2;
+  ctx.save();
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round"; ctx.miterLimit = 2;
+
+  if (b.style === "poster") {
+    // heavy capitals, no outline; words between *stars* in yellow
+    let y = top; let on = false;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.65)"; ctx.shadowBlur = 22; ctx.shadowOffsetY = 4;
+    L.lines.forEach((l) => {
+      ctx.font = fontOf(l.weight, l.size);
+      const base = y + l.lh / 2 + capHeight(ctx) / 2; let x = cx - l.w / 2;
+      l.t.split("*").forEach((piece, k) => {
+        if (k > 0) on = !on;
+        if (!piece) return;
+        ctx.fillStyle = on ? "#FFD60A" : "#FFFFFF";
+        drawSegs(ctx, piece, x, base, "fill"); x += ctx.measureText(piece).width;
+      });
+      y += l.lh;
+    });
+    ctx.restore();
+  } else if (b.style === "classic" || b.style === "yellow") {
+    const fill = b.style === "yellow" ? "#FFD60A" : "#FFFFFF";
+    let y = top;
+    const rows = L.lines.map((l) => { ctx.font = fontOf(l.weight, l.size); const base = y + l.lh / 2 + capHeight(ctx) / 2; y += l.lh; return { l, base, x: cx - l.w / 2 }; });
+    // pass 1: faint shadow under an outline
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+    ctx.strokeStyle = "#000";
+    rows.forEach((r) => { ctx.font = fontOf(r.l.weight, r.l.size); ctx.lineWidth = Math.max(3, r.l.size * 0.09); drawSegs(ctx, r.l.t, r.x, r.base, "stroke"); });
+    ctx.restore();
+    ctx.fillStyle = fill;
+    rows.forEach((r) => { ctx.font = fontOf(r.l.weight, r.l.size); drawSegs(ctx, r.l.t, r.x, r.base, "fill"); });
+  } else if (b.style === "label" || b.style === "labelDark") {
+    const boxCol = b.style === "label" ? "#FFFFFF" : "#000000";
+    const ink = b.style === "label" ? "#000000" : "#FFFFFF";
+    let y = top;
+    const rows = L.lines.map((l) => { const r = { l, y, x: cx - l.w / 2 }; y += l.lh; return r; });
+    ctx.fillStyle = boxCol;
+    rows.forEach((r) => { if (!r.l.t) return; const rad = r.l.size * 0.26; roundRect(ctx, r.x - L.padX, r.y - 0.5, r.l.w + L.padX * 2, r.l.lh + 1, rad); ctx.fill(); });
+    ctx.fillStyle = ink;
+    rows.forEach((r) => { ctx.font = fontOf(r.l.weight, r.l.size); const base = r.y + r.l.lh / 2 + capHeight(ctx) / 2; drawSegs(ctx, r.l.t, r.x, base, "fill"); });
+  } else if (b.style === "chat") {
+    const c = chat; const x0 = cx - boxW / 2;
+    ctx.fillStyle = "#0c0c0e"; roundRect(ctx, x0, top, boxW, boxH, 8); ctx.fill();
+    const bx = x0 + c.frame, by = top + c.frame, bw = boxW - c.frame * 2, bh = boxH - c.frame * 2;
+    ctx.fillStyle = "#26272a"; roundRect(ctx, bx, by, bw, bh, L.size * 0.42); ctx.fill();
+    // small tail, bottom left (received message)
+    ctx.beginPath(); ctx.moveTo(bx + 4, by + bh - L.size * 0.5); ctx.quadraticCurveTo(bx - L.size * 0.1, by + bh + 2, bx - L.size * 0.28, by + bh + 2); ctx.quadraticCurveTo(bx + L.size * 0.35, by + bh + 2, bx + L.size * 0.7, by + bh - 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#F0F0F0";
+    let y = by + c.pad * 0.75; let lastBase = 0;
+    L.lines.forEach((l) => { ctx.font = fontOf(l.weight, l.size); lastBase = y + l.lh / 2 + capHeight(ctx) / 2; drawSegs(ctx, l.t, bx + c.pad, lastBase, "fill"); y += l.lh; });
+    if (b.time) {
+      ctx.font = fontOf(400, c.ts); ctx.fillStyle = "#96969b";
+      const tb = c.fitsOnLast ? lastBase + L.size * 0.08 : lastBase + c.ts * 1.3;
+      ctx.fillText(b.time, bx + bw - c.pad - c.tw, tb);
+    }
+  }
+  ctx.restore();
+  return { id: b.id, x: cx - boxW / 2, y: top, w: boxW, h: boxH };
+}
+
+/* ---------------------------------------------------------------- backgrounds */
+function drawCover(ctx, im, bg, fit) {
+  if (!im) { ctx.fillStyle = "#111"; ctx.fillRect(0, 0, W, H); return; }
+  const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+  const z = bg.zoom || 1;
+  let s, x, y;
+  if (fit === "width") { s = (W / iw) * z; x = (W - iw * s) / 2 + (bg.dx || 0); y = (H === 1920 ? 120 : 60) + (bg.dy || 0); }
+  else { s = Math.max(W / iw, H / ih) * z; x = (W - iw * s) / 2 + (bg.dx || 0); y = (H - ih * s) / 2 + (bg.dy || 0); }
+  ctx.drawImage(im, x, y, iw * s, ih * s);
+}
+function weekOfYear(d) { const start = new Date(d.getFullYear(), 0, 1); return Math.floor((d - start) / (7 * 864e5)); }
+
+function drawHeatmap(ctx, bg, capY) {
+  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+  const tall = H === 1920; const top = tall ? 150 : 70;
+  const wm = imgNow(D.WORDMARK);
+  if (wm) { const ww = 150, wh = wm.naturalHeight * ww / wm.naturalWidth; ctx.drawImage(wm, 50, top, ww, wh); }
+  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  ctx.font = fontOf(500, 34); ctx.fillStyle = "#969696";
+  const pw = ctx.measureText("Progress").width; ctx.fillText("Progress", W - 50 - pw, top + 40);
+  const steps = ["#262626", "#595959", "#999999", "#FFFFFF"]; const empty = "#161616", future = "#0c0c0c";
+  // legend
+  let lx = W - 330; const ly = top + 100;
+  ctx.font = fontOf(400, 26); ctx.fillStyle = "#969696"; ctx.fillText("Less", lx, ly + 24); lx += 68;
+  steps.forEach((c) => { ctx.fillStyle = c; roundRect(ctx, lx, ly + 2, 26, 26, 5); ctx.fill(); lx += 36; });
+  ctx.fillStyle = "#969696"; ctx.fillText("More", lx + 6, ly + 24);
+
+  const rnd = mulberry32(bg.seed || 7);
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const gap = 4, cell = Math.floor((W - 100 - gap * 51) / 52);
+  const yearH = 80 + 40 + 7 * (cell + gap);
+  const N = 4; const startY = top + 210;
+  // years that fit above the caption stay on top, the rest continue below it
+  const ys = []; let k = N;
+  if (capY != null) { k = 0; while (k < N && startY + k * (yearH + 80) + yearH <= capY - 80) k++; }
+  for (let i = 0; i < N; i++) ys.push(i < k ? startY + i * (yearH + 80) : Math.max(capY + 80, startY + k * (yearH + 80)) + (i - k) * (yearH + 80));
+  const now = new Date(); const Y = now.getFullYear(); const curWk = weekOfYear(now);
+  const denseWk = Math.round((bg.denseMonth || 2) * 52 / 12);
+  for (let i = 0; i < N; i++) {
+    let y = ys[i];
+    if (y + yearH > H - 20) break;
+    ctx.font = fontOf(700, 58); ctx.fillStyle = "#FFFFFF"; ctx.fillText(String(Y - i), 50, y + 52);
+    y += 80;
+    ctx.font = fontOf(400, 24); ctx.fillStyle = "#AAAAAA";
+    months.forEach((m, j) => ctx.fillText(m, 50 + j * (W - 100) / 12, y + 22));
+    y += 40;
+    for (let wk = 0; wk < 52; wk++) for (let dy = 0; dy < 7; dy++) {
+      let lvl;
+      const r1 = rnd(), r2 = rnd();
+      if (i === 0) {
+        if (wk > curWk) lvl = -2;
+        else if (wk < denseWk) lvl = r1 < 0.2 ? 1 : -1;
+        else lvl = (dy === 2 || dy === 6) && r1 < 0.75 ? -1 : [1, 2, 3, 3][Math.floor(r2 * 4)];
+      } else if (i === 1) lvl = r1 < 0.28 ? (r2 < 0.5 ? 0 : 1) : -1;
+      else lvl = r1 < 0.12 ? 0 : -1;
+      ctx.fillStyle = lvl >= 0 ? steps[lvl] : (lvl === -1 ? empty : future);
+      roundRect(ctx, 50 + wk * (cell + gap), y + dy * (cell + gap), cell, cell, 3); ctx.fill();
+    }
+  }
+}
+
+function drawIceberg(ctx) {
+  const wl = H * 0.335;
+  let g = ctx.createLinearGradient(0, 0, 0, wl); g.addColorStop(0, "#7cc6f2"); g.addColorStop(1, "#d6eefb");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, wl);
+  g = ctx.createLinearGradient(0, wl, 0, H); g.addColorStop(0, "#1f6fa6"); g.addColorStop(0.55, "#0b335c"); g.addColorStop(1, "#020c1c");
+  ctx.fillStyle = g; ctx.fillRect(0, wl, W, H - wl);
+  // underwater mass
+  ctx.fillStyle = "rgba(170, 218, 245, 0.22)";
+  ctx.beginPath(); ctx.moveTo(W * 0.3, wl); ctx.lineTo(W * 0.14, H * 0.47); ctx.lineTo(W * 0.07, H * 0.63); ctx.lineTo(W * 0.16, H * 0.8); ctx.lineTo(W * 0.38, H * 0.9);
+  ctx.lineTo(W * 0.7, H * 0.88); ctx.lineTo(W * 0.92, H * 0.72); ctx.lineTo(W * 0.9, H * 0.52); ctx.lineTo(W * 0.72, wl); ctx.closePath(); ctx.fill();
+  // tip above water
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.moveTo(W * 0.3, wl); ctx.lineTo(W * 0.4, wl - H * 0.075); ctx.lineTo(W * 0.47, wl - H * 0.13); ctx.lineTo(W * 0.53, wl - H * 0.1); ctx.lineTo(W * 0.6, wl - H * 0.14); ctx.lineTo(W * 0.72, wl); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#c9e3f2";
+  ctx.beginPath(); ctx.moveTo(W * 0.6, wl - H * 0.14); ctx.lineTo(W * 0.72, wl); ctx.lineTo(W * 0.56, wl); ctx.closePath(); ctx.fill();
+  // water line and level separators
+  ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 4;
+  ctx.beginPath(); for (let x = 0; x <= W; x += 8) { const y = wl + Math.sin(x / 26) * 5; x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+  ctx.setLineDash([14, 12]); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.28)";
+  for (let i = 1; i < ICE_LEVELS.length - 1; i++) { const y = H * (ICE_LEVELS[i] + ICE_LEVELS[i + 1]) / 2; ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(W - 40, y); ctx.stroke(); }
+  ctx.setLineDash([]);
+}
+function drawTier(ctx) {
+  ctx.fillStyle = "#0e0e10"; ctx.fillRect(0, 0, W, H);
+  const top = H * TIER_TOP, rh = H * (TIER_BOT - TIER_TOP) / 5;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  for (let i = 0; i < 5; i++) {
+    const y = top + i * rh;
+    ctx.fillStyle = TIER_COLORS[i]; ctx.fillRect(40, y + 3, 160, rh - 6);
+    ctx.fillStyle = "#1f1f22"; ctx.fillRect(206, y + 3, W - 246, rh - 6);
+    ctx.fillStyle = "#111"; ctx.font = fontOf(800, Math.min(96, rh * 0.42)); ctx.fillText(TIER_ROWS[i], 120, y + rh / 2 + 4);
+  }
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+}
+
+/* ---------------------------------------------------------------- slide render */
+function renderSlide(deck, sl) {
+  if (!sl.canvas) sl.canvas = document.createElement("canvas");
+  const c = sl.canvas; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  const ctx = c.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const bg = sl.bg;
+  if (bg.type === "heatmap") {
+    const first = sl.blocks.find((b) => (b.text || "").trim());
+    drawHeatmap(ctx, bg, first ? first.y * H : null);
+  } else if (bg.type === "solid") {
+    ctx.fillStyle = bg.color || "#000"; ctx.fillRect(0, 0, W, H);
+  } else if (bg.type === "iceberg") {
+    drawIceberg(ctx);
+  } else if (bg.type === "tier") {
+    drawTier(ctx);
+  } else {
+    ctx.fillStyle = bg.type === "screen" ? "#161616" : "#000"; ctx.fillRect(0, 0, W, H);
+    const src = bgSources(bg)[0];
+    drawCover(ctx, src ? imgNow(src) : null, bg, bg.type === "screen" ? "width" : "cover");
+    if (bg.dim) { ctx.fillStyle = `rgba(0,0,0,${bg.dim})`; ctx.fillRect(0, 0, W, H); }
+  }
+  sl.boxes = [];
+  sl.blocks.forEach((b) => { const r = drawBlock(ctx, deck, sl, b); if (r) sl.boxes.push(r); });
+  sl.dirtyBlob = true;
+  return c;
+}
+function renderAll() { state.deck.slides.forEach((s) => renderSlide(state.deck, s)); }
+function blit(target, src, cssW) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.round(cssW * dpr), h = Math.round(w * H / W);
+  if (target.width !== w || target.height !== h) { target.width = w; target.height = h; }
+  const x = target.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, w, h);
+}
+
+/* ---------------------------------------------------------------- state */
+const state = { format: "any", step: 1, cur: 0, deck: null, ready: false, safe: true, applyAll: false, downloads: null };
+
+function setAspect(a) {
+  H = a === "4:5" ? 1350 : 1920; state.aspect = a; store("rir.aspect", a);
+  document.querySelectorAll("[data-aspect]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.aspect === a)));
+  if (state.deck) { renderAll(); refresh(); }
+}
+function setStep(n) {
+  state.step = n;
+  document.querySelectorAll("section.step").forEach((s) => s.classList.toggle("on", s.id === "step" + n));
+  document.querySelectorAll("nav.steps button").forEach((b) => { if (+b.dataset.step === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  refresh();
+  window.scrollTo({ top: 0 });
+}
+async function newSlideshow() {
+  const ids = state.format === "any" ? D.FORMATS.map((f) => f.id) : [state.format];
+  const deck = buildDeck(pick(ids));
+  await ensureDeckImages(deck);
+  state.deck = deck; state.cur = 0;
+  renderAll(); refresh();
+}
+
+/* ---------------------------------------------------------------- views */
+function renderChips() {
+  const box = $("#fmtChips"); box.textContent = "";
+  const mk = (id, label, lang) => el("button", { type: "button", class: "chip", "aria-pressed": String(state.format === id), onclick: () => { state.format = id; store("rir.format", id); renderChips(); } }, [label, lang ? el("small", { text: lang.toUpperCase() }) : null]);
+  box.append(mk("any", "Any"));
+  D.FORMATS.forEach((f) => box.append(mk(f.id, f.label, f.lang)));
+  const f = FMT_BY_ID[state.format];
+  $("#fmtNote").textContent = f ? f.note : "Picks a random format each time.";
+}
+function refresh() {
+  if (!state.deck) return;
+  if (state.step === 1) view1();
+  if (state.step === 2) view2();
+  if (state.step === 3) view3();
+  if (state.step === 4) view4();
+  if (state.step === 5) view5();
+}
+function view1() {
+  const strip = $("#strip1"); strip.textContent = "";
+  state.deck.slides.forEach((s, i) => {
+    const cv = el("canvas"); const card = el("div", { class: "card" }, [cv, el("span", { class: "num", text: String(i + 1) })]);
+    card.addEventListener("click", () => { state.cur = i; setStep(2); });
+    strip.append(card);
+    requestAnimationFrame(() => blit(cv, s.canvas, Math.min(card.clientWidth || 240, 260)));
+  });
+  const f = fmtOf(state.deck);
+  $("#meta1").innerHTML = "";
+  $("#meta1").append("Format ", el("b", { text: f.label }), ` · ${f.lang.toUpperCase()} · ${state.deck.slides.length} slides${state.deck.topic ? " · topic " + state.deck.topic : ""}. Tap a slide to edit it.`);
+}
+function thumbs(box, onPick, withAdd) {
+  box.textContent = "";
+  state.deck.slides.forEach((s, i) => {
+    const cv = el("canvas"); blit(cv, s.canvas, 48);
+    box.append(el("button", { type: "button", "aria-label": "Slide " + (i + 1), "aria-current": String(i === state.cur), onclick: () => onPick(i) }, [cv]));
+  });
+  if (withAdd) box.append(el("button", { type: "button", class: "add", "aria-label": "Add slide", onclick: addSlide, text: "+" }));
+}
+function curSlide() { return state.deck.slides[state.cur]; }
+function drawStage() {
+  const sl = curSlide(); const cv = $("#stage");
+  const maxH = window.innerHeight * 0.62; const wrapW = cv.parentElement.clientWidth || 360;
+  const cssW = Math.min(wrapW, maxH * W / H, 420);
+  blit(cv, sl.canvas, cssW);
+  cv.style.width = cssW + "px";
+  if (state.safe) {
+    const S = safeArea(); const x = cv.getContext("2d"); const k = cv.width / W;
+    x.save(); x.strokeStyle = "rgba(255,106,61,0.9)"; x.setLineDash([6, 5]); x.lineWidth = 1.5;
+    x.strokeRect(S.l * k, S.t * k, (S.r - S.l) * k, (S.b - S.t) * k);
+    if (H === 1920) { x.fillStyle = "rgba(255,106,61,0.10)"; x.fillRect(S.r * k, 0, (W - S.r) * k, H * k); x.fillRect(0, S.b * k, S.r * k, (H - S.b) * k); }
+    x.restore();
+  }
+}
+function rerenderCur(full) {
+  renderSlide(state.deck, curSlide());
+  // numbering and {n} depend on the whole deck
+  if (full) state.deck.slides.forEach((s) => s !== curSlide() && renderSlide(state.deck, s));
+  drawStage();
+  thumbs($("#thumbs2"), goSlide, true);
+}
+function goSlide(i) { state.cur = clamp(i, 0, state.deck.slides.length - 1); view2(); }
+
+function slider(label, min, max, step, val, fmt, onInput) {
+  const out = el("output", { text: fmt(val) });
+  const inp = el("input", { type: "range", min: String(min), max: String(max), step: String(step), value: String(val) });
+  inp.addEventListener("input", () => { out.textContent = fmt(+inp.value); onInput(+inp.value); });
+  return el("label", { class: "sl" }, [label, inp, out]);
+}
+
+function view2() {
+  const sl = curSlide(); const deck = state.deck;
+  thumbs($("#thumbs2"), goSlide, true);
+  $("#posLbl").textContent = `${state.cur + 1} / ${deck.slides.length}`;
+  $("#prevBtn").disabled = state.cur === 0; $("#nextBtn").disabled = state.cur === deck.slides.length - 1;
+  $("#moveLBtn").disabled = state.cur === 0; $("#delSlideBtn").disabled = deck.slides.length < 2;
+  drawStage();
+
+  // background panel
+  const bp = $("#bgPanel"); bp.textContent = "";
+  const bg = sl.bg;
+  const bgName = bg.type === "photo" ? "Photo · " + bg.img : bg.type === "screen" ? "App screen · " + bg.screen : bg.type === "hand" ? "Phone in hand · " + bg.screen
+    : bg.type === "solid" ? "Plain colour" : bg.type === "iceberg" ? "Iceberg" : bg.type === "tier" ? "Tier list" : "Training calendar";
+  bp.append(el("h3", {}, ["Image", el("small", { text: bgName })]));
+  bp.append(el("div", { class: "row" }, [el("button", { type: "button", class: "btn small", text: "Replace image", onclick: openImagePicker })]));
+  if (bg.type === "heatmap") {
+    const sel = el("select", { "aria-label": "Dense from month" });
+    ["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"].forEach((m, i) => sel.append(el("option", { value: String(i + 1), text: "Dense from " + m })));
+    sel.value = String(bg.denseMonth || 2);
+    sel.addEventListener("change", () => { bg.denseMonth = +sel.value; rerenderCur(); });
+    bp.querySelector(".row").append(el("button", { type: "button", class: "btn small", text: "New calendar", onclick: () => { bg.seed = rand(1e9); rerenderCur(); } }));
+    bp.append(el("div", { style: "margin-top:8px" }, [sel]));
+  } else if (bg.type === "solid") {
+    const sel = el("select", { "aria-label": "Colour" });
+    [["#000000", "Black"], ["#1c1c1e", "Dark grey"], ["#ffffff", "White"]].forEach(([v, n]) => sel.append(el("option", { value: v, text: n })));
+    sel.value = bg.color || "#000000";
+    sel.addEventListener("change", () => { bg.color = sel.value; rerenderCur(); });
+    bp.append(el("div", { style: "margin-top:8px" }, [sel]));
+  } else if (bg.type === "iceberg" || bg.type === "tier") {
+    bp.append(el("p", { class: "hint", text: bg.type === "tier" ? "Each row is its own text below. Keep it short, 1–2 items per row." : "Each depth is its own text below, top to bottom." }));
+  } else {
+    bp.append(slider("Zoom", 1, 2.5, 0.01, bg.zoom || 1, (v) => v.toFixed(2) + "×", (v) => { bg.zoom = v; rerenderCur(); }));
+    if (bg.type === "photo") bp.append(slider("Darken", 0, 0.75, 0.01, bg.dim || 0, (v) => Math.round(v * 100) + "%", (v) => { bg.dim = v; rerenderCur(); }));
+    bp.append(el("div", { class: "row", style: "margin-top:8px" }, [
+      el("button", { type: "button", class: "btn small", text: "Reset zoom & position", onclick: () => { bg.zoom = 1; bg.dx = 0; bg.dy = 0; rerenderCur(); view2(); } }),
+      el("span", { class: "hint", style: "margin:0", text: "Drag the picture to move it" })
+    ]));
+  }
+
+  // text panel
+  const tp = $("#textPanel"); tp.textContent = "";
+  tp.append(el("h3", {}, ["Text", el("small", { text: deck.slides.length > 1 ? "" : "" })]));
+  const sizeRow = slider("Font size", 0.6, 1.6, 0.01, sl.scale || 1, (v) => Math.round(v * 100) + "%", (v) => {
+    if (state.applyAll) deck.slides.forEach((s) => { s.scale = v; renderSlide(deck, s); }); else sl.scale = v;
+    rerenderCur();
+  });
+  tp.append(sizeRow);
+  const segAll = el("div", { class: "seg", role: "group", "aria-label": "Font size applies to", style: "margin-top:8px" }, [
+    el("button", { type: "button", "aria-pressed": String(!state.applyAll), text: "This slide", onclick: () => { state.applyAll = false; view2(); } }),
+    el("button", { type: "button", "aria-pressed": String(state.applyAll), text: "All slides", onclick: () => { state.applyAll = true; view2(); } })
+  ]);
+  tp.append(segAll);
+
+  sl.blocks.forEach((b, bi) => tp.append(blockEditor(sl, b, bi)));
+  tp.append(el("div", { class: "row", style: "margin-top:12px" }, [el("button", { type: "button", class: "btn small", text: "+ Add text", onclick: () => {
+    sl.blocks.push(block(sl.blocks[0] ? sl.blocks[0].bank : null, "", "classic", 56, 0.5)); view2(); } })]));
+}
+
+function blockEditor(sl, b, bi) {
+  const deck = state.deck;
+  const bankName = b.bank ? (b.bank.startsWith("meme:") ? "Meme caption" : (BANK_LABEL[b.bank] || b.bank)) : "Text";
+  const wrap = el("div", { class: "block" });
+  const head = el("h3", {}, [bankName + (b.num ? " (numbered)" : ""), el("button", { type: "button", class: "btn small ghost danger", text: "Remove", onclick: () => { sl.blocks.splice(bi, 1); rerenderCur(true); view2(); } })]);
+  const ta = el("textarea", { rows: "3", "aria-label": bankName + " text" }); ta.value = b.text;
+  ta.addEventListener("input", () => { b.text = ta.value; rerenderCur(/\{n\}/.test(b.text)); });
+  const hasBank = b.bank && bankItems(deck, b.bank).length > 0;
+  const row = el("div", { class: "row", style: "margin-top:6px" }, [
+    el("button", { type: "button", class: "btn small", text: "List", disabled: !hasBank, onclick: () => openList(b) }),
+    el("button", { type: "button", class: "btn small", text: "Regenerate", disabled: !hasBank, onclick: () => {
+      const items = bankItems(deck, b.bank).filter((t) => t !== b.text); if (!items.length) return;
+      b.text = pick(items); ta.value = b.text; rerenderCur(true);
+    } }),
+    el("label", { class: "check" }, [el("input", { type: "checkbox", checked: !!b.num, onchange: (e) => { b.num = e.target.checked; rerenderCur(true); view2(); } }), "Auto number"])
+  ]);
+  const styles = el("div", { class: "styles", role: "group", "aria-label": "Text style" }, STYLES.map((s) => el("button", { type: "button", class: "sty-" + s.id, "aria-pressed": String(b.style === s.id), text: s.name, onclick: () => {
+    b.style = s.id; if (s.id === "chat" && !b.time) b.time = "9:41"; rerenderCur(); view2(); } })));
+  wrap.append(head, ta, row, styles);
+  if (b.style === "chat") {
+    const ti = el("input", { type: "text", "aria-label": "Message time", value: b.time || "" });
+    ti.addEventListener("input", () => { b.time = ti.value; rerenderCur(); });
+    wrap.append(el("label", { class: "sl" }, ["Time", ti, el("span")]));
+  }
+  wrap.append(slider("Position", 0, 1, 0.001, b.y, (v) => Math.round(v * 100) + "%", (v) => { b.y = v; rerenderCur(); }));
+  return wrap;
+}
+
+/* ---------------------------------------------------------------- sheets */
+function openSheet(title, body) {
+  $("#sheetTitle").textContent = title; const sb = $("#sheetBody"); sb.textContent = ""; sb.append(body); sb.scrollTop = 0;
+  $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on");
+  $("#sheetClose").focus();
+}
+function closeSheet() { $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); }
+function openList(b) {
+  const frag = el("div");
+  bankGroups(state.deck, b.bank).forEach((g) => {
+    if (g.title) frag.append(el("div", { class: "opt-h", text: g.title }));
+    const hv = hookViews();
+    g.items.forEach((t) => {
+      const opt = el("button", { type: "button", class: "opt", "aria-current": String(t === b.text), text: t.replace(/\{n\}/g, "N").replace(/\{part\}/g, "N").replace(/\{pic\}/g, "N"), onclick: () => { b.text = t; closeSheet(); rerenderCur(true); view2(); } });
+      const s = hv.get(t);
+      if (s) opt.append(el("span", { class: "badge", text: s.views != null ? `best ${fmtNum(s.views)} views` : `posted ×${s.posts}` }));
+      frag.append(opt);
+    });
+  });
+  openSheet("Pick a line", frag);
+}
+function openImagePicker() {
+  const sl = curSlide(); const f = fmtOf(state.deck); const grid = el("div", { class: "pick" }); const frag = el("div");
+  const thumb = (src, label, cur, onPick) => {
+    const im = el("img", { alt: label, loading: "lazy" }); im.src = src;
+    grid.append(el("button", { type: "button", "aria-current": String(!!cur), onclick: () => { onPick(); closeSheet(); } }, [im, el("span", { text: label })]));
+  };
+  const setBg = async (nb) => {
+    const old = sl.bg; sl.bg = nb;
+    await Promise.all(bgSources(nb).map((s) => s && loadImage(s).catch(() => null)));
+    // memes: the caption bank follows the image
+    if (nb.type === "photo") sl.blocks.forEach((b) => { if (b.bank && b.bank.startsWith("meme:")) b.bank = "meme:" + nb.img; });
+    rerenderCur(); view2(); void old;
+  };
+  const imgs = D.IMAGES.slice().sort((a, b) => (b.persona === f.persona) - (a.persona === f.persona));
+  imgs.forEach((i) => thumb(i.file, i.id, sl.bg.type === "photo" && sl.bg.img === i.id, () => setBg(photoBg(i.id))));
+  D.SCREENS.forEach((s) => thumb(s.file, "App · " + s.id + " · " + s.lang, sl.bg.type === "screen" && sl.bg.screen === s.id, () => setBg({ type: "screen", screen: s.id, zoom: 1, dx: 0, dy: 0 })));
+  D.SCREENS.filter((s) => s.hand).forEach((s) => thumb(s.hand, "Hand · " + s.id, sl.bg.type === "hand" && sl.bg.screen === s.id, () => setBg({ type: "hand", screen: s.id, zoom: 1, dx: 0, dy: 0 })));
+  grid.append(el("button", { type: "button", class: "hm", "aria-current": String(sl.bg.type === "heatmap"), onclick: () => { closeSheet(); setBg(heatBg()); } }, ["Training calendar"]));
+  grid.append(el("button", { type: "button", class: "hm", style: "background:#000", "aria-current": String(sl.bg.type === "solid"), onclick: () => { closeSheet(); setBg(solidBg("#000000")); } }, ["Plain black"]));
+  grid.append(el("button", { type: "button", class: "hm", style: "background:linear-gradient(#7cc6f2 0 33%,#0b335c 33%)", "aria-current": String(sl.bg.type === "iceberg"), onclick: () => { closeSheet(); setBg({ type: "iceberg" }); } }, ["Iceberg"]));
+  grid.append(el("button", { type: "button", class: "hm", style: "background:linear-gradient(90deg,#FF7F7F 0 30%,#1f1f22 30%)", "aria-current": String(sl.bg.type === "tier"), onclick: () => { closeSheet(); setBg({ type: "tier" }); } }, ["Tier list"]));
+  frag.append(grid);
+  openSheet("Replace image", frag);
+}
+
+/* ---------------------------------------------------------------- slide ops */
+function addSlide() {
+  const deck = state.deck; const sl = curSlide();
+  // a copy of the current slide with another line from the same bank
+  const ns = slide(JSON.parse(JSON.stringify(sl.bg)), sl.blocks.map((b) => {
+    const nb = Object.assign({}, b, { id: nid() });
+    const items = b.bank ? bankItems(deck, b.bank).filter((t) => !deck.slides.some((s) => s.blocks.some((x) => x.text === t))) : [];
+    if (items.length) nb.text = pick(items);
+    return nb;
+  }));
+  if (ns.bg.type === "heatmap") ns.bg.seed = rand(1e9);
+  ns.scale = sl.scale;
+  deck.slides.splice(state.cur + 1, 0, ns); state.cur++;
+  renderAll(); view2(); toast("Slide added");
+}
+function dupSlide() {
+  const sl = curSlide();
+  const ns = slide(JSON.parse(JSON.stringify(sl.bg)), sl.blocks.map((b) => Object.assign({}, b, { id: nid() }))); ns.scale = sl.scale;
+  state.deck.slides.splice(state.cur + 1, 0, ns); state.cur++; renderAll(); view2();
+}
+function moveEarlier() { const s = state.deck.slides; const i = state.cur; if (i < 1) return; [s[i - 1], s[i]] = [s[i], s[i - 1]]; state.cur--; renderAll(); view2(); }
+function delSlide() { const s = state.deck.slides; if (s.length < 2) return; s.splice(state.cur, 1); state.cur = clamp(state.cur, 0, s.length - 1); renderAll(); view2(); toast("Slide deleted"); }
+
+/* ---------------------------------------------------------------- drag on the stage */
+(function dragSetup() {
+  const cv = $("#stage"); let drag = null; let raf = 0;
+  const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+  cv.addEventListener("pointerdown", (e) => {
+    if (!state.deck) return; const sl = curSlide(); const p = pt(e);
+    const hit = (sl.boxes || []).slice().reverse().find((b) => p.x >= b.x - 30 && p.x <= b.x + b.w + 30 && p.y >= b.y - 30 && p.y <= b.y + b.h + 30);
+    if (hit) drag = { kind: "text", b: sl.blocks.find((x) => x.id === hit.id), y0: p.y, v0: sl.blocks.find((x) => x.id === hit.id).y };
+    else if (["photo", "screen", "hand"].includes(sl.bg.type)) drag = { kind: "bg", x0: p.x, y0: p.y, dx: sl.bg.dx || 0, dy: sl.bg.dy || 0 };
+    if (drag) { cv.setPointerCapture(e.pointerId); e.preventDefault(); }
+  });
+  cv.addEventListener("pointermove", (e) => {
+    if (!drag) return; const sl = curSlide(); const p = pt(e);
+    if (drag.kind === "text") drag.b.y = clamp(drag.v0 + (p.y - drag.y0) / H, 0, 1);
+    else { sl.bg.dx = drag.dx + (p.x - drag.x0); sl.bg.dy = drag.dy + (p.y - drag.y0); }
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; renderSlide(state.deck, sl); drawStage(); });
+  });
+  const end = () => { if (!drag) return; drag = null; thumbs($("#thumbs2"), goSlide, true); view2(); };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+})();
+
+/* ---------------------------------------------------------------- step 3 */
+let fullUrls = []; let fullBlobs = [];
+function slideBlob(sl) {
+  if (sl.blob && !sl.dirtyBlob) return Promise.resolve(sl.blob);
+  return new Promise((res, rej) => sl.canvas.toBlob((b) => { if (b) { sl.blob = b; sl.dirtyBlob = false; res(b); } else rej(new Error("export failed")); }, "image/png"));
+}
+async function view3() {
+  const deck = state.deck; const f = fmtOf(deck);
+  const g = $("#grid3"); g.textContent = "";
+  deck.slides.forEach((s, i) => { const cv = el("canvas"); blit(cv, s.canvas, 90); g.append(el("button", { type: "button", style: "padding:0;border:0;background:none", "aria-label": "Edit slide " + (i + 1), onclick: () => { state.cur = i; setStep(2); } }, [cv])); });
+  $("#capTxt").value = deck.caption; $("#tagTxt").value = deck.hashtags;
+  viewHooks();
+  $("#partRow").hidden = !deck.part; if (deck.part) $("#partInp").value = String(deck.part);
+  $("#soundTip").textContent = "Add a sound in TikTok before you post: pick one from the trending list. Every big slideshow we studied had one.";
+  $("#pinTxt").textContent = fillVars(deck, deck.pin); $("#replyTxt").textContent = fillVars(deck, deck.reply);
+  const letter = deck.hooks && deck.hooks.length > 1 ? LETTERS[deck.hookIdx] : "A";
+  $("#logBtn").textContent = deck.logged[letter] ? "Logged ✓ (log again)" : (deck.hooks && deck.hooks.length > 1 ? `Log this post (version ${letter})` : "Log this post");
+  $("#saveBtn").hidden = !(state.downloads || canShareFiles());
+  $("#saveBtn").textContent = `Save all ${deck.slides.length} images`;
+  $("#fullHint").textContent = (state.downloads || canShareFiles())
+    ? "Or long-press an image to save it to Photos (right-click → Save image on a computer)."
+    : "Long-press an image to save it to Photos (right-click → Save image on a computer).";
+  const box = $("#fullImgs"); box.textContent = "";
+  fullUrls.forEach((u) => URL.revokeObjectURL(u)); fullUrls = []; fullBlobs = [];
+  for (let i = 0; i < deck.slides.length; i++) {
+    const fig = el("figure"); box.append(fig);
+    try {
+      const b = await slideBlob(deck.slides[i]); fullBlobs[i] = b; const u = URL.createObjectURL(b); fullUrls.push(u);
+      const im = el("img", { alt: "Slide " + (i + 1) }); im.src = u;
+      fig.append(im, el("figcaption", { text: `Slide ${i + 1} · ${W}×${H} PNG` }));
+    } catch (e) {
+      // canvas could not export (image host without CORS); show the canvas itself
+      const cv = el("canvas"); blit(cv, deck.slides[i].canvas, 400); cv.style.width = "100%"; cv.style.borderRadius = "10px";
+      fig.append(cv, el("figcaption", { text: `Slide ${i + 1} · export blocked in this view` }));
+    }
+    if (state.step !== 3) return;
+  }
+  void f;
+}
+function fileBase() {
+  const d = new Date(); const p = (n) => String(n).padStart(2, "0");
+  const letter = state.deck.hooks && state.deck.hooks.length > 1 ? "-" + "ABCDE"[state.deck.hookIdx] : "";
+  return `rir-${state.deck.formatId}-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${letter}`;
+}
+
+/* ---------------------------------------------------------------- hook test */
+const LETTERS = "ABCDE";
+// glow-up style formats pair line a (slide 1) with line b (slide 2) by position
+function hookPartner(deck, text) {
+  const f = fmtOf(deck); const hb = hookBlock(deck);
+  if (!hb || hb.bank !== "a" || !f.banks || !f.banks.b) return null;
+  const i = f.banks.a.indexOf(text); return i >= 0 ? f.banks.b[i] : null;
+}
+function applyHookText(deck, text) {
+  const hb = hookBlock(deck); if (!hb) return;
+  hb.text = text;
+  const partner = hookPartner(deck, text);
+  if (partner != null) deck.slides.forEach((s) => s.blocks.forEach((b) => { if (b.bank === "b") b.text = partner; }));
+}
+function ensureHooks(deck) {
+  const hb = hookBlock(deck);
+  if (!hb) { deck.hooks = []; return; }
+  if (deck.hooks && deck.hooks.length) { deck.hooks[deck.hookIdx] = hb.text; return; }
+  const others = shuffle(bankItems(deck, hb.bank).filter((t) => t !== hb.text));
+  // hooks that already won come first
+  const hv = hookViews();
+  others.sort((a, b) => ((hv.get(b) || {}).views || 0) - ((hv.get(a) || {}).views || 0));
+  deck.hooks = [hb.text].concat(others.slice(0, 4)); deck.hookIdx = 0;
+}
+function renderHookThumb(deck, text) {
+  const s0 = deck.slides[0]; const hb = hookBlock(deck);
+  const clone = { bg: s0.bg, scale: s0.scale, blocks: s0.blocks.map((b) => Object.assign({}, b, b === hb ? { text } : {})) };
+  return renderSlide(deck, clone);
+}
+function viewHooks() {
+  const deck = state.deck; ensureHooks(deck);
+  const grid = $("#hookGrid"); grid.textContent = "";
+  $("#hookPanel").hidden = deck.hooks.length < 2;
+  deck.hooks.forEach((t, i) => {
+    const cv = el("canvas");
+    const btn = el("button", { type: "button", class: deck.logged[LETTERS[i]] ? "done" : "", "aria-label": "Version " + LETTERS[i] + ": " + plain(t), "aria-current": String(i === deck.hookIdx), onclick: () => {
+      deck.hookIdx = i; applyHookText(deck, t); renderAll(); view3();
+    } }, [cv, el("b", { text: LETTERS[i] })]);
+    grid.append(btn);
+    requestAnimationFrame(() => blit(cv, i === deck.hookIdx ? deck.slides[0].canvas : renderHookThumb(deck, t), Math.max(60, btn.clientWidth || 90)));
+  });
+}
+
+/* ---------------------------------------------------------------- tracker
+   one document per posted slideshow in the page database (collection "posts");
+   falls back to this browser's storage where the database is not available */
+const Tracker = {
+  mode: "starting", posts: [], db: null, err: null,
+  async init() {
+    let db = null;
+    try { const c = window.claude; db = (c && typeof c.use === "function") ? await c.use("db") : null; } catch (e) { db = null; }
+    if (!db) { this.useLocal(); return; }
+    this.db = db;
+    const timer = setTimeout(() => { if (this.mode === "starting") { this.err = "slow"; onPosts(); } }, 10000);
+    db.collection("posts").orderBy("createdAt", "desc").limit(500).onSnapshot((snap) => {
+      clearTimeout(timer); this.mode = "db"; this.err = null;
+      this.posts = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+      onPosts();
+    }, (e) => {
+      clearTimeout(timer); this.err = (e && e.code) || "unavailable";
+      if (this.mode === "starting") this.useLocal(); else onPosts();
+    });
+  },
+  useLocal() {
+    this.mode = "local"; this.db = null;
+    try { this.posts = JSON.parse(store("rir.posts") || "[]"); } catch (e) { this.posts = []; }
+    onPosts();
+  },
+  saveLocal() { store("rir.posts", JSON.stringify(this.posts)); onPosts(); },
+  async add(p) {
+    if (this.mode === "db") { await this.db.collection("posts").add(p); return; }
+    p.id = "p" + Date.now().toString(36) + rand(1e6).toString(36); this.posts.unshift(p); this.saveLocal();
+  },
+  async update(id, patch) {
+    if (this.mode === "db") { await this.db.doc("posts/" + id).update(patch); return; }
+    const p = this.posts.find((x) => x.id === id); if (p) { Object.assign(p, patch); this.saveLocal(); }
+  },
+  async remove(id) {
+    if (this.mode === "db") { await this.db.doc("posts/" + id).delete(); return; }
+    this.posts = this.posts.filter((x) => x.id !== id); this.saveLocal();
+  }
+};
+function onPosts() {
+  // a fresh, unlogged "Part N" deck follows the logged count
+  const d = state.deck;
+  if (d && d.part && !d.partEdited && !Object.keys(d.logged).length) {
+    const np = nextPart(d.formatId);
+    if (np !== d.part) {
+      d.part = np; if (!d.captionEdited) d.caption = fillVars(d, d.captionRaw || d.caption); renderAll();
+      if (state.step === 1 || state.step === 3) { refresh(); return; }
+    }
+  }
+  if (state.step === 4) view4();
+  if (state.step === 5) view5();
+  else if (state.step === 3 && d) viewHooks();
+}
+function nextPart(formatId) {
+  const fromLog = Tracker.posts.filter((p) => p.formatId === formatId && p.part).reduce((m, p) => Math.max(m, +p.part || 0), 0);
+  return Math.max(fromLog, +(store("rir.part." + formatId) || 0)) + 1;
+}
+function hookViews() {
+  const m = new Map();
+  Tracker.posts.forEach((p) => {
+    if (!p.hookRaw) return;
+    const s = m.get(p.hookRaw) || { views: null, posts: 0 };
+    s.posts++; if (p.views != null) s.views = Math.max(s.views || 0, p.views);
+    m.set(p.hookRaw, s);
+  });
+  return m;
+}
+function fmtNum(n) {
+  if (n == null || isNaN(n)) return "–";
+  if (n < 1000) return String(Math.round(n));
+  if (n < 1e6) return (n / 1000).toFixed(n < 1e4 ? 1 : 0).replace(/\.0$/, "") + "K";
+  return (n / 1e6).toFixed(n < 1e7 ? 1 : 0).replace(/\.0$/, "") + "M";
+}
+function parseNum(s) {
+  s = String(s || "").trim().replace(/,/g, ".").replace(/\s/g, "").toLowerCase(); if (!s) return null;
+  const m = s.match(/^(\d+(?:\.\d+)?)([km]?)$/); if (!m) return undefined;
+  return Math.round(parseFloat(m[1]) * (m[2] === "k" ? 1e3 : m[2] === "m" ? 1e6 : 1));
+}
+function median(a) { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); const k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; }
+function todayStr() { const d = new Date(); const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }
+
+async function logPost() {
+  const deck = state.deck; const f = fmtOf(deck); const hb = hookBlock(deck);
+  const letter = deck.hooks && deck.hooks.length > 1 ? LETTERS[deck.hookIdx] : "A";
+  const btn = $("#logBtn"); btn.disabled = true;
+  const post = {
+    formatId: f.id, format: f.label, lang: f.lang, topic: deck.topic || null,
+    hookRaw: hb ? hb.text : "", hook: hb ? plain(displayText(deck, deck.slides[0], hb)) : "",
+    letter, part: deck.part || null, caption: $("#capTxt").value.trim(), slides: deck.slides.length,
+    date: todayStr(), createdAt: Date.now(), views: null, likes: null, comments: null, saves: null
+  };
+  try {
+    await Tracker.add(post);
+    deck.logged[letter] = true;
+    if (deck.part) store("rir.part." + f.id, String(Math.max(+(store("rir.part." + f.id) || 0), deck.part)));
+    toast("Logged. Add the views in Tracker after 2 days");
+  } catch (e) {
+    toast(e && e.code === "quota_exceeded" ? "Tracker is full, delete old posts" : "Could not log it, try again");
+  }
+  btn.disabled = false; view3();
+}
+async function remake(p) {
+  const deck = buildDeck(p.formatId, { topic: p.topic });
+  if (p.hookRaw) applyHookText(deck, p.hookRaw);
+  await ensureDeckImages(deck);
+  state.format = p.formatId; store("rir.format", p.formatId); renderChips();
+  state.deck = deck; state.cur = 0; renderAll(); setStep(1);
+  toast("Same hook, new photos and lines");
+}
+
+function view4() {
+  const posts = Tracker.posts;
+  $("#trkMode").textContent = Tracker.mode === "db" ? "Saved in this page's database, so it's the same on every device. Claude can read it to rewrite the text banks."
+    : Tracker.mode === "local" ? "Saved in this browser only: the database is not available in this view."
+    : Tracker.err === "slow" ? "The database is slow to answer, still trying…" : "Loading…";
+  const withV = posts.filter((p) => p.views != null);
+  const st = $("#trkStats"); st.textContent = "";
+  const stat = (v, l) => el("div", { class: "stat" }, [el("b", { text: v }), el("small", { text: l })]);
+  st.append(stat(String(posts.length), "posts logged"), stat(fmtNum(median(withV.map((p) => p.views))), "median views"), stat(fmtNum(withV.reduce((m, p) => Math.max(m, p.views), 0) || null), "best post"));
+
+  // winners: best post per hook
+  const best = new Map(); withV.forEach((p) => { const k = p.formatId + "|" + p.hookRaw; if (!best.has(k) || best.get(k).views < p.views) best.set(k, p); });
+  const wins = [...best.values()].sort((a, b) => b.views - a.views).slice(0, 5);
+  const med = median(withV.map((p) => p.views)) || 0;
+  const wb = $("#trkWins"); wb.textContent = "";
+  if (!wins.length) wb.append(el("div", { class: "empty", text: "Log posts in step 3, then add their views here. The best hooks show up here with a button to make them again." }));
+  wins.forEach((p) => wb.append(el("div", { class: "win" }, [
+    el("div", {}, [el("p", { text: p.hook || p.hookRaw }), el("small", { text: `${fmtNum(p.views)} views · ${p.format} · ${p.date}${med && p.views >= med * 2 ? " · 2× your median" : ""}` })]),
+    el("button", { type: "button", class: "btn small", text: "Make again", onclick: () => remake(p) })
+  ])));
+
+  // per format
+  const fb = $("#trkFmt"); fb.textContent = "";
+  const byF = new Map(); posts.forEach((p) => { const a = byF.get(p.formatId) || []; a.push(p); byF.set(p.formatId, a); });
+  if (!byF.size) fb.append(el("div", { class: "empty", text: "No posts yet." }));
+  else {
+    const tb = el("table", { class: "fmt" });
+    tb.append(el("tr", {}, [el("th", { text: "Format" }), el("th", { class: "n", text: "Posts" }), el("th", { class: "n", text: "Median" }), el("th", { class: "n", text: "Best" })]));
+    [...byF.entries()].map(([id, a]) => ({ id, a, v: a.filter((p) => p.views != null).map((p) => p.views) }))
+      .sort((x, y) => (median(y.v) || 0) - (median(x.v) || 0))
+      .forEach((r) => tb.append(el("tr", {}, [el("td", { text: (FMT_BY_ID[r.id] || {}).label || r.a[0].format || r.id }), el("td", { class: "n", text: String(r.a.length) }), el("td", { class: "n", text: fmtNum(median(r.v)) }), el("td", { class: "n", text: fmtNum(r.v.length ? Math.max(...r.v) : null) })])));
+    fb.append(tb);
+  }
+
+  // filter + list
+  const fc = $("#trkFilter"); fc.textContent = "";
+  const cur = state.trkFilter || "all";
+  const chip = (id, label) => el("button", { type: "button", class: "chip", "aria-pressed": String(cur === id), text: label, onclick: () => { state.trkFilter = id; view4(); } });
+  fc.append(chip("all", "All"), chip("due", "Needs views"));
+  byF.forEach((a, id) => fc.append(chip(id, (FMT_BY_ID[id] || {}).label || id)));
+  const now = Date.now();
+  const isDue = (p) => p.views == null && now - (p.createdAt || 0) > 2 * 864e5;
+  const shown = posts.filter((p) => cur === "all" || (cur === "due" ? isDue(p) : p.formatId === cur));
+  const lb = $("#trkList"); lb.textContent = "";
+  if (!shown.length) lb.append(el("div", { class: "empty", text: posts.length ? "Nothing here." : "Nothing logged yet. Use “Log this post” in step 3 after you post." }));
+  shown.forEach((p) => {
+    const card = el("div", { class: "post" + (isDue(p) ? " due" : "") });
+    const del = el("button", { type: "button", class: "btn small ghost danger", text: "Delete" });
+    let armed = 0;
+    del.addEventListener("click", async () => {
+      if (!armed) { armed = setTimeout(() => { armed = 0; del.textContent = "Delete"; }, 3000); del.textContent = "Tap again"; return; }
+      clearTimeout(armed); del.disabled = true; try { await Tracker.remove(p.id); } catch (e) { toast("Could not delete"); del.disabled = false; }
+    });
+    const num = (key, label) => {
+      const inp = el("input", { type: "text", inputmode: "decimal", placeholder: "–", "aria-label": label + " for " + (p.hook || "post"), value: p[key] != null ? String(p[key]) : "" });
+      inp.addEventListener("change", async () => {
+        const v = parseNum(inp.value);
+        if (v === undefined) { toast("Use a number like 1200 or 1.2K"); inp.value = p[key] != null ? String(p[key]) : ""; return; }
+        inp.value = v != null ? String(v) : "";
+        try { await Tracker.update(p.id, { [key]: v }); } catch (e) { toast("Not saved, try again"); }
+      });
+      return el("label", {}, [label, inp]);
+    };
+    card.append(
+      el("div", { class: "ph" }, [el("span", {}, [el("b", { text: p.format || p.formatId }), ` · ${p.date || ""}${p.letter ? " · version " + p.letter : ""}${p.part ? " · part " + p.part : ""}`]), del]),
+      el("p", { text: p.hook || "(no hook)" }),
+      el("div", { class: "nums" }, [num("views", "Views"), num("likes", "Likes"), num("comments", "Comments"), num("saves", "Saves")])
+    );
+    lb.append(card);
+  });
+}
+
+/* ---------------------------------------------------------------- step 5: photo prompts */
+const PR = window.RIR_PROMPTS;
+const ph = { persona: (PR && PR.PERSONAS[0].id) || "", use: "all" };
+function phShown() { return PR.SCENES.filter((sc) => sc.p === ph.persona && (ph.use === "all" || sc.use === ph.use)); }
+function view5() {
+  if (!PR) return;
+  const P = PR.PERSONAS.find((x) => x.id === ph.persona);
+  const have = D.IMAGES.filter((i) => i.persona === ph.persona);
+  const pc = $("#phPersona"); pc.replaceChildren();
+  PR.PERSONAS.forEach((x) => pc.append(el("button", { type: "button", class: "chip", "aria-pressed": String(x.id === ph.persona), onclick: () => { ph.persona = x.id; ph.use = "all"; view5(); } }, [x.name, el("small", { text: String(D.IMAGES.filter((i) => i.persona === x.id).length) })])));
+  const bp = $("#phBase"); bp.replaceChildren(el("h3", {}, ["Persona", el("small", { text: have.length + " photos in the studio now" })]), el("p", { class: "hint", style: "margin:0 0 8px", text: P.base }));
+  if (P.ref) {
+    const refs = el("div", { class: "row", style: "gap:6px;flex-wrap:wrap" });
+    have.forEach((i) => refs.append(el("img", { src: i.file, alt: i.tags.join(", "), title: "Long-press or right-click to save as reference", style: "width:64px;height:114px;object-fit:cover;border-radius:6px;border:1px solid var(--line)" })));
+    bp.append(refs, el("p", { class: "hint", text: "Save one of these and attach it in Gemini as the reference." }));
+  } else bp.append(el("p", { class: "hint", text: "No reference photo needed for these." }));
+  const uses = ["all"].concat([...new Set(PR.SCENES.filter((sc) => sc.p === ph.persona).map((sc) => sc.use))]);
+  const uc = $("#phUse"); uc.replaceChildren();
+  uses.forEach((u) => uc.append(el("button", { type: "button", class: "chip", "aria-pressed": String(u === ph.use), onclick: () => { ph.use = u; view5(); } }, [u === "all" ? "All topics" : u])));
+  $("#phRef").parentElement.hidden = !P.ref;
+  const withRef = !!P.ref && $("#phRef").checked;
+  const list = $("#phList"); list.replaceChildren();
+  phShown().forEach((sc, i) => {
+    const txt = PR.build(sc, withRef);
+    list.append(el("div", { class: "copyline" }, [el("span", {}, [el("b", { text: (i + 1) + ". " + sc.use }), el("br"), txt]), el("button", { type: "button", class: "btn small", onclick: () => copyText(txt, "Prompt copied") }, ["Copy"])]));
+  });
+}
+function copyText(text, msg) {
+  const fallback = () => {
+    const ta = el("textarea", { style: "position:fixed;opacity:0;top:0;left:0" }); ta.value = text; document.body.append(ta); ta.focus(); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove(); toast(ok ? msg : "Copy did not work here, select the text instead");
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(msg), fallback);
+    else fallback();
+  } catch (e) { fallback(); }
+}
+// ---- save all slides at once: share sheet (phone → Photos in one tap), else one ZIP via downloads
+function canShareFiles() {
+  try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [new File([new Blob(["x"], { type: "image/png" })], "t.png", { type: "image/png" })] })); } catch (e) { return false; }
+}
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+async function makeZip(files) { // store-only ZIP; PNGs are already compressed
+  const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
+  const d = new Date(); const dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xffff; const dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xffff;
+  for (const f of files) {
+    const data = new Uint8Array(await f.blob.arrayBuffer()); const name = enc.encode(f.name); const crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, dt, true); h.setUint16(12, dd, true);
+    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(h, name, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, dt, true); c.setUint16(14, dd, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true);
+    c.setUint16(30, 0, true); c.setUint16(32, 0, true); c.setUint16(34, 0, true); c.setUint16(36, 0, true); c.setUint32(38, 0, true); c.setUint32(42, off, true);
+    central.push(c, name); off += 30 + name.length + data.length;
+  }
+  const csize = central.reduce((a, p) => a + p.byteLength, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e], { type: "application/zip" });
+}
+async function saveImages() {
+  const ul = $("#saveStatus"); const btn = $("#saveBtn"); const slides = state.deck.slides; const base = fileBase();
+  const say = (cls, txt) => { ul.hidden = false; ul.textContent = ""; ul.append(el("li", { class: cls, text: txt })); };
+  const name = (i) => `${base}-${String(i + 1).padStart(2, "0")}.png`;
+  // 1) share sheet: needs the user's tap, so use the already-rendered PNGs without awaiting first
+  const ready = slides.every((_, i) => fullBlobs[i]);
+  if (ready && canShareFiles()) {
+    const files = slides.map((_, i) => new File([fullBlobs[i]], name(i), { type: "image/png" }));
+    if (navigator.canShare({ files })) {
+      try { await navigator.share({ files }); say("ok", `${files.length} images shared. On iPhone pick "Save ${files.length} Images" to put them in Photos.`); return; }
+      catch (e) { if (e && e.name === "AbortError") return; /* blocked here: fall through to ZIP */ }
+    }
+  }
+  // 2) one ZIP, one confirmation
+  const dl = state.downloads;
+  if (!dl) { say("err", ready ? "Saving is not available here. Long-press the images below instead." : "Still rendering the slides, try again in a second."); return; }
+  btn.disabled = true; say("", `Packing ${slides.length} images…`);
+  try {
+    const files = []; for (let i = 0; i < slides.length; i++) files.push({ name: name(i), blob: fullBlobs[i] || await slideBlob(slides[i]) });
+    const zip = await makeZip(files);
+    say("", "Waiting for you to confirm…");
+    let tries = 0;
+    for (;;) {
+      try { await dl.save({ filename: `${base}.zip`, data: zip }); say("ok", `Saved all ${files.length} images in ${base}.zip`); break; }
+      catch (e) {
+        const code = (e && e.code) || "unavailable";
+        if (code === "rate_limited" && tries < 4) { tries++; await new Promise((r) => setTimeout(r, 1500)); continue; }
+        if (code === "declined") { say("warn", "Not saved"); break; }
+        if (code === "host_unavailable") { say("err", "This app cannot save files. Open the page in a browser, or long-press the images below."); break; }
+        if (["unavailable", "not_granted", "capability_disabled", "capability_removed"].includes(code)) { say("err", "Saving is not available here. Long-press the images below instead."); state.downloads = null; btn.hidden = !canShareFiles(); break; }
+        say("err", `Not saved (${code})`); break;
+      }
+    }
+  } catch (e) { say("err", "Could not pack the images: " + (e && e.message || e)); }
+  btn.disabled = false;
+}
+function copyCaption() {
+  const text = [$("#capTxt").value.trim(), $("#tagTxt").value.trim()].filter(Boolean).join("\n\n");
+  const fallback = () => {
+    const ta = $("#capTxt"); const old = ta.value; ta.value = text; ta.focus(); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    if (ok) { ta.value = old; toast("Caption copied"); } else toast("Text selected, copy it from the menu");
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast("Caption copied"), fallback);
+    else fallback();
+  } catch (e) { fallback(); }
+}
+
+/* ---------------------------------------------------------------- wiring */
+document.querySelectorAll("[data-aspect]").forEach((b) => b.addEventListener("click", () => setAspect(b.dataset.aspect)));
+document.querySelectorAll("nav.steps button, [data-go]").forEach((b) => b.addEventListener("click", () => { if (state.deck) setStep(+(b.dataset.step || b.dataset.go)); }));
+$("#newBtn").addEventListener("click", async () => { const b = $("#newBtn"); b.disabled = true; try { await newSlideshow(); } finally { b.disabled = false; } });
+$("#prevBtn").addEventListener("click", () => goSlide(state.cur - 1));
+$("#nextBtn").addEventListener("click", () => goSlide(state.cur + 1));
+$("#addSlideBtn").addEventListener("click", addSlide);
+$("#dupSlideBtn").addEventListener("click", dupSlide);
+$("#moveLBtn").addEventListener("click", moveEarlier);
+$("#delSlideBtn").addEventListener("click", delSlide);
+$("#safeChk").addEventListener("change", (e) => { state.safe = e.target.checked; drawStage(); });
+$("#sheetBg").addEventListener("click", closeSheet);
+$("#sheetClose").addEventListener("click", closeSheet);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+$("#capTxt").addEventListener("input", (e) => { if (state.deck) { state.deck.caption = e.target.value; state.deck.captionEdited = true; } });
+$("#tagTxt").addEventListener("input", (e) => { if (state.deck) state.deck.hashtags = e.target.value; });
+$("#capRegen").addEventListener("click", () => { const d = state.deck; const f = fmtOf(d); d.captionRaw = newCaption(f, d.captionRaw); d.caption = fillVars(d, d.captionRaw); d.captionEdited = false; $("#capTxt").value = d.caption; });
+$("#logBtn").addEventListener("click", logPost);
+$("#pinCopy").addEventListener("click", () => copyText($("#pinTxt").textContent, "Comment copied"));
+$("#replyCopy").addEventListener("click", () => copyText($("#replyTxt").textContent, "Reply copied"));
+$("#partInp").addEventListener("change", (e) => {
+  const d = state.deck; const v = parseInt(e.target.value, 10); if (!d || !(v > 0)) { e.target.value = d && d.part ? String(d.part) : ""; return; }
+  d.part = v; d.partEdited = true; if (!d.captionEdited) { d.caption = fillVars(d, d.captionRaw); $("#capTxt").value = d.caption; }
+  renderAll(); view3();
+});
+$("#tagRegen").addEventListener("click", () => { state.deck.hashtags = newHashtags(fmtOf(state.deck)); $("#tagTxt").value = state.deck.hashtags; });
+$("#saveBtn").addEventListener("click", saveImages);
+$("#copyBtn").addEventListener("click", copyCaption);
+$("#phRef").addEventListener("change", view5);
+$("#phAll").addEventListener("click", () => { const P = PR.PERSONAS.find((x) => x.id === ph.persona); const w = !!P.ref && $("#phRef").checked; copyText(phShown().map((sc, i) => (i + 1) + ". " + PR.build(sc, w)).join("\n\n"), "Prompts copied"); });
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (state.deck && state.step === 2) drawStage(); }, 150); });
+
+/* ---------------------------------------------------------------- boot */
+(async function boot() {
+  const savedFmt = store("rir.format"); if (savedFmt && (savedFmt === "any" || FMT_BY_ID[savedFmt])) state.format = savedFmt;
+  const savedAspect = store("rir.aspect"); if (savedAspect === "4:5") { H = 1350; state.aspect = "4:5"; document.querySelectorAll("[data-aspect]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.aspect === "4:5"))); }
+  renderChips();
+  Tracker.init();
+  try { const c = window.claude; state.downloads = (c && typeof c.use === "function") ? (await c.use("downloads")) || null : null; } catch (e) { state.downloads = null; }
+  await fontsReady();
+  loadImage(D.WORDMARK).catch(() => {});
+  await newSlideshow();
+  state.ready = true;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (state.deck) { renderAll(); refresh(); } });
+  // late font swaps (e.g. emoji or a slow subset) -> redraw once
+  if (document.fonts) document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", () => { if (state.deck) { renderAll(); refresh(); } });
+})();
+})();
+</script>
+</body>
+</html>
