@@ -134,7 +134,16 @@ window.RIR_DATA = (function () {
     // ---------------------------------------------------------------- HU tips
     {
       id: "hu-tips", label: "HU tips", lang: "hu", persona: "hu-guy",
-      note: "Cover + numbered tips on the HU guy's photos",
+      note: "Cover + numbered tips on the HU guy's photos; one numbered tip on an RIR screen, on slide 3 or the last slide",
+      banks: {
+        appTips: [
+          "Írd fel minden sorozatod\nén itt látom, mit emeltem múlt héten",
+          "Minden sorozat után írd be, hány ismétlés maradt\nebből tudod, mikor jöhet a nehezebb súly",
+          "Ne fejből eddz\nén minden edzésemet itt vezetem",
+          "Edzés előtt nézd meg a múlt heti számaidat\nén itt csekkolom minden alkalommal",
+          "Mérd a fejlődést, ne érezd\nitt látom hétről hétre, mennyit nőttek a súlyok"
+        ]
+      },
       topics: {
         bicepsz: {
           covers: [

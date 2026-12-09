@@ -333,8 +333,8 @@ table.fmt td.n, table.fmt th.n { text-align: right; }
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=1796809753" charset="utf-8"></script>
-<script src="prompts.js?v=1796809753" charset="utf-8"></script>
+<script src="data.js?v=1796846499" charset="utf-8"></script>
+<script src="prompts.js?v=1796846499" charset="utf-8"></script>
 <script>
 (function () {
 "use strict";
@@ -482,9 +482,15 @@ function heatBg() {
 const RECIPES = {
   "hu-tips"(f, o) {
     const topic = topicOf(f, o); const T = f.topics[topic];
-    const n = pick([3, 4]); const ph = cyclePhotos(personaImgs("hu-guy"), n + 1); const tips = shuffle(T.tips);
+    // n numbered slides after the cover; one of them is the RIR screen, on slide 3 or the last slide
+    const n = pick([3, 4]); const ph = cyclePhotos(personaImgs("hu-guy"), n); const tips = shuffle(T.tips);
+    const appAt = pick([1, n - 1]);
     const slides = [slide(photoBg(ph[0].id), [block("covers", pick(T.covers), "classic", 58, tyOf(ph[0].id, 0.5))])];
-    for (let i = 0; i < n; i++) slides.push(slide(photoBg(ph[i + 1].id, ph[i + 1].zoom), [block("tips", tips[i], "classic", 54, tyOf(ph[i + 1].id, 0.55), { num: true })]));
+    let t = 0;
+    for (let i = 0; i < n; i++) {
+      if (i === appAt) slides.push(screenSlide(pick(screensFor("hu")).id, "appTips", pick(f.banks.appTips), 52, { num: true }));
+      else { const p = ph[t + 1]; slides.push(slide(photoBg(p.id, p.zoom), [block("tips", tips[t], "classic", 54, tyOf(p.id, 0.55), { num: true })])); t++; }
+    }
     return { topic, slides };
   },
   "hu-soha"(f) {
