@@ -996,7 +996,7 @@ window.RIR_DATA = (function () {
         "vall": { covers: ["A vállnyomás nem lett S. Íme, miért", "Rangsoroltam a vállgyakorlatokat. Valaki dühös lesz", "Ha széles vállat akarsz, ezt nézd meg"], title: ["Váll gyakorlatok, rangsorolva", "Váll tier list"], rows: {"S": ["cable-lateral-raise", "machine-lateral-raise"], "A": ["seated-db-press", "reverse-pec-deck", "face-pull"], "B": ["overhead-press", "db-lateral-raise"], "C": ["arnold-press", "front-raise"], "D": ["upright-row", "band-shoulder-press"]} },
         "farizom": { covers: ["Farizom gyakorlatok tier list. A rúgás nem lett S", "Rangsoroltam a fenékgyakorlatokat", "Ezért nem nő a fenekem? Íme a lista"], title: ["Farizom gyakorlatok, rangsorolva", "Farizom tier list"], rows: {"S": ["hip-thrust", "romanian-deadlift"], "A": ["bulgarian-split-squat", "cable-pull-through", "b-stance-hip-thrust"], "B": ["abductor-machine", "glute-bridge", "back-extension"], "C": ["cable-glute-kickback", "step-up"], "D": ["band-lateral-walk", "curtsy-lunge"]} }
       },
-      app: ["Mind a 173 gyakorlat benne van az appban\\nképpel és leírással", "Ezek a képek az appból vannak\\nminden gyakorlatnál ott van, mit dolgoztat"],
+      app: ["Mind a 173 gyakorlat benne van az appban\nképpel és leírással", "Ezek a képek az appból vannak\nminden gyakorlatnál ott van, mit dolgoztat"],
       captions: ["Egyetértesz? 👇", "Mit tennél feljebb?", "Írd meg a te S tieredet 👇", "Kommentben megvitathatjuk"],
       pins: ["Mit raknál át másik sorba? 👇", "Melyik a te S tiered? 👇"],
       tags: ["#tierlist", "#edzés", "#konditerem"]
@@ -1012,7 +1012,7 @@ window.RIR_DATA = (function () {
         "vall": { covers: ["overhead press didn't make S. here's why", "I ranked every shoulder exercise", "want wide shoulders? look at S tier"], title: ["Shoulder exercises, ranked", "Shoulder tier list"], rows: {"S": ["cable-lateral-raise", "machine-lateral-raise"], "A": ["seated-db-press", "reverse-pec-deck", "face-pull"], "B": ["overhead-press", "db-lateral-raise"], "C": ["arnold-press", "front-raise"], "D": ["upright-row", "band-shoulder-press"]} },
         "farizom": { covers: ["glute exercises tier list. kickbacks didn't make S", "I ranked every glute exercise", "why your glutes aren't growing, ranked"], title: ["Glute exercises, ranked", "Glute tier list"], rows: {"S": ["hip-thrust", "romanian-deadlift"], "A": ["bulgarian-split-squat", "cable-pull-through", "b-stance-hip-thrust"], "B": ["abductor-machine", "glute-bridge", "back-extension"], "C": ["cable-glute-kickback", "step-up"], "D": ["band-lateral-walk", "curtsy-lunge"]} }
       },
-      app: ["all 173 exercises are in the app\\nwith pictures and how-tos", "these pictures are from the app\\nevery exercise shows what it works"],
+      app: ["all 173 exercises are in the app\nwith pictures and how-tos", "these pictures are from the app\nevery exercise shows what it works"],
       captions: ["agree or disagree? 👇", "what would you move up?", "comment your S tier", "fight me in the comments"],
       pins: ["what would you move? 👇", "what's your S tier? 👇"],
       tags: ["#tierlist", "#gymtips", "#gymtok"]
@@ -1028,10 +1028,96 @@ window.RIR_DATA = (function () {
         "vall": { covers: ["El press militar no llegó a S. Esto es por qué", "¿Quieres hombros anchos? Mira el tier S"], title: ["Ejercicios de hombro, clasificados"], rows: {"S": ["cable-lateral-raise", "machine-lateral-raise"], "A": ["seated-db-press", "reverse-pec-deck", "face-pull"], "B": ["overhead-press", "db-lateral-raise"], "C": ["arnold-press", "front-raise"], "D": ["upright-row", "band-shoulder-press"]} },
         "farizom": { covers: ["Tier list de glúteos. La patada no llegó a S", "Clasifiqué todos los ejercicios de glúteo"], title: ["Ejercicios de glúteo, clasificados"], rows: {"S": ["hip-thrust", "romanian-deadlift"], "A": ["bulgarian-split-squat", "cable-pull-through", "b-stance-hip-thrust"], "B": ["abductor-machine", "glute-bridge", "back-extension"], "C": ["cable-glute-kickback", "step-up"], "D": ["band-lateral-walk", "curtsy-lunge"]} }
       },
-      app: ["Los 173 ejercicios están en la app\\ncon imagen y explicación"],
+      app: ["Los 173 ejercicios están en la app\ncon imagen y explicación"],
       captions: ["¿Estás de acuerdo? 👇", "¿Qué subirías?", "Comenta tu tier S"],
       pins: ["¿Qué moverías de fila? 👇"],
       tags: ["#tierlist", "#gym", "#gymtok"]
+    },
+
+    // ---------------------------------------------------------------- Gym Wrapped 2026 (December only)
+    {
+      id: "hu-wrapped", label: "HU Gym Wrapped 2026", lang: "hu", persona: "none", recipe: "wrapped",
+      note: "Year-recap cards on bold colours: workouts, favourite exercise with its app picture, tonnes, most skipped day, gym personality, and the app's own year story. Post in December",
+      banks: {
+        covers: ["Megnéztem az idei edzős évemet. Az 5. dia fáj", "Az én 2026-om a teremben, számokban", "Az app kiszámolta az évemet. Nem voltam felkészülve", "Lapozd végig az évemet. A végén ítélkezhetsz"],
+        title: ["Gym Wrapped *2026*", "Az évem a *teremben*", "*2026*, edzésben"],
+        lw: ["Idén ennyiszer voltam edzeni", "Ennyi edzést naplóztam idén", "2026-ban ennyiszer mentem le"],
+        uw: ["edzés", "alkalom a teremben", "naplózott edzés"],
+        jw: ["És mindegyiknél azt mondtam, ma könnyű lesz", "A barátaim szerint ennyi nem is volt", "Januárban ezt senki nem hitte volna"],
+        favEx: ["bench-press", "hip-thrust", "lat-pulldown", "incline-db-press", "back-squat", "cable-lateral-raise", "preacher-curl", "romanian-deadlift", "hack-squat", "machine-row"],
+        lf: ["Az év gyakorlata", "Ezt csináltam a legtöbbet", "Az idei kedvencem"],
+        uf: ["ismétlés egész évben", "ismétlés 2026-ban"],
+        lt: ["Ennyit emeltem idén összesen", "Az évem összsúlya", "Összes megmozgatott súly"],
+        ut: ["tonna", "tonna vas"],
+        ls: ["A legtöbbször kihagyott nap", "Ezt hagytam ki a legtöbbször", "A legkevésbé szeretett napom"],
+        skip: ["Lábnap", "Hétfő", "Kardió", "Péntek este"],
+        js: ["Nem vagyok rá büszke", "A térdem szerint jogos volt", "Jövőre biztos más lesz. Biztos"],
+        lp: ["Az edzős személyiségem", "Ilyen edző voltam idén", "Az év kategóriám"],
+        persona: ["A még egy sorozat típus", "A gépfoglaló", "Az örök hétfőn kezdő", "A csendes, de erős", "A pihenőidő-túllépő"],
+        jp: ["Ezt az appom állapította meg, nem én", "Vitatkozz vele, ha mersz", "Te melyik vagy? 👇"]
+      },
+      carLine: "ez kb. {c} autó",
+      skipLine: "{k}× maradt el idén",
+      app: ["Ezt az egészet az app rakta össze\nmagától, a naplómból", "Az appom év végén megcsinálta\na saját évemet, csak lapozni kell"],
+      captions: ["Te hányszor voltál idén? 👇", "Melyik dia volt a legfájóbb?", "Írd meg az idei számodat 👇"],
+      pins: ["Te hány edzésnél tartasz idén? 👇", "Melyik a te leghanyagoltabb napod? 👇"],
+      tags: ["#gymwrapped", "#edzés", "#2026"]
+    },
+    {
+      id: "en-wrapped", label: "EN Gym Wrapped 2026", lang: "en", persona: "none", recipe: "wrapped",
+      note: "Year-recap cards on bold colours: workouts, favourite exercise with its app picture, tonnes, most skipped day, gym personality, and the app's own year story. Post in December",
+      banks: {
+        covers: ["my gym wrapped 2026. slide 5 hurts", "my year in the gym, in numbers", "my app wrapped my gym year and I wasn't ready", "swipe through my gym year. judge me at the end"],
+        title: ["Gym Wrapped *2026*", "My year in the *gym*", "*2026*, lifted"],
+        lw: ["this year I went to the gym", "workouts I logged in 2026", "times I actually showed up"],
+        uw: ["workouts", "times", "logged sessions"],
+        jw: ["and every time I said today will be easy", "my friends think this is a lie", "January me would never believe it"],
+        favEx: ["bench-press", "hip-thrust", "lat-pulldown", "incline-db-press", "back-squat", "cable-lateral-raise", "preacher-curl", "romanian-deadlift", "hack-squat", "machine-row"],
+        lf: ["exercise of the year", "the one I did the most", "my top exercise"],
+        uf: ["reps all year", "reps in 2026"],
+        lt: ["total weight I lifted this year", "my year, in weight", "total volume 2026"],
+        ut: ["tonnes", "tonnes of iron"],
+        ls: ["most skipped day", "the day I ghosted the most", "my least favourite day"],
+        skip: ["Leg day", "Monday", "Cardio", "Friday night"],
+        js: ["not proud of this one", "my knees say it was fair", "next year will be different. surely"],
+        lp: ["my gym personality", "the lifter I was this year", "my 2026 gym type"],
+        persona: ["The one more set guy", "The machine hogger", "The Monday starter", "Quiet but strong", "The rest timer ignorer"],
+        jp: ["my app decided this, not me", "argue with it, I dare you", "which one are you? 👇"]
+      },
+      carLine: "that's about {c} cars",
+      skipLine: "skipped {k} times this year",
+      app: ["the app made all of this\nby itself, from my log", "my gym app wrapped my year\nI just had to swipe"],
+      captions: ["how many workouts did you get this year? 👇", "which slide hurt the most?", "drop your number 👇"],
+      pins: ["what's your workout count this year? 👇", "what's your most skipped day? 👇"],
+      tags: ["#gymwrapped", "#gymtok", "#2026"]
+    },
+    {
+      id: "es-wrapped", label: "ES Gym Wrapped 2026", lang: "es", persona: "none", recipe: "wrapped",
+      note: "Year-recap cards on bold colours: workouts, favourite exercise with its app picture, tonnes, most skipped day, gym personality, and the app's own year story. Post in December",
+      banks: {
+        covers: ["mi gym wrapped 2026. la 5 duele", "mi año en el gym, en números", "la app resumió mi año en el gym y no estaba listo", "desliza mi año en el gym. al final me juzgas"],
+        title: ["Gym Wrapped *2026*", "Mi año en el *gym*", "*2026*, entrenando"],
+        lw: ["este año fui al gym", "entrenos que registré en 2026", "veces que de verdad fui"],
+        uw: ["entrenos", "veces", "sesiones registradas"],
+        jw: ["y cada vez dije hoy será fácil", "mis amigos dicen que es mentira", "el yo de enero no se lo creería"],
+        favEx: ["bench-press", "hip-thrust", "lat-pulldown", "incline-db-press", "back-squat", "cable-lateral-raise", "preacher-curl", "romanian-deadlift", "hack-squat", "machine-row"],
+        lf: ["ejercicio del año", "el que más hice", "mi ejercicio favorito"],
+        uf: ["repeticiones en todo el año", "repeticiones en 2026"],
+        lt: ["peso total que levanté este año", "mi año, en kilos", "volumen total 2026"],
+        ut: ["toneladas", "toneladas de hierro"],
+        ls: ["el día que más me salté", "el día que más ignoré", "mi día menos favorito"],
+        skip: ["Pierna", "Lunes", "Cardio", "Viernes noche"],
+        js: ["no estoy orgulloso", "mis rodillas dicen que fue justo", "el año que viene será distinto. seguro"],
+        lp: ["mi personalidad en el gym", "el tipo de atleta que fui", "mi categoría 2026"],
+        persona: ["El de una serie más", "El que acapara máquinas", "El que empieza el lunes", "Callado pero fuerte", "El que ignora el descanso"],
+        jp: ["lo decidió mi app, no yo", "discute con ella si te atreves", "¿cuál eres tú? 👇"]
+      },
+      carLine: "unos {c} coches",
+      skipLine: "me lo salté {k} veces",
+      app: ["todo esto lo hizo la app\nsola, con mi registro", "mi app resumió mi año\nsolo tuve que deslizar"],
+      captions: ["¿cuántos entrenos hiciste este año? 👇", "¿qué slide dolió más?", "deja tu número 👇"],
+      pins: ["¿cuántos entrenos llevas este año? 👇", "¿qué día te saltas más? 👇"],
+      tags: ["#gymwrapped", "#gym", "#2026"]
     },
 
     // ---------------------------------------------------------------- EN memes

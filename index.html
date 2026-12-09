@@ -333,8 +333,8 @@ table.fmt td.n, table.fmt th.n { text-align: right; }
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=1796756729" charset="utf-8"></script>
-<script src="prompts.js?v=1796756729" charset="utf-8"></script>
+<script src="data.js?v=1796809753" charset="utf-8"></script>
+<script src="prompts.js?v=1796809753" charset="utf-8"></script>
 <script>
 (function () {
 "use strict";
@@ -405,6 +405,7 @@ function bgSources(bg) {
   if (bg.type === "hand") return [SCR_BY_ID[bg.screen] && SCR_BY_ID[bg.screen].hand];
   if (bg.type === "heatmap") return [D.WORDMARK];
   if (bg.type === "tier" && bg.ex) return TIER_ROWS.flatMap((r) => (bg.ex[r] || []).map(exFile));
+  if (bg.type === "wrapped") return bg.ex ? [exFile(bg.ex)] : [];
   return [];
 }
 function ensureDeckImages(deck) {
@@ -454,7 +455,7 @@ function bankGroups(deck, key) {
 }
 const BANK_LABEL = { covers: "Hook", tips: "Tip", appTips: "App tip", muscles: "Muscle", app: "App line", a: "Line 1", b: "Line 2", chat: "Message", heat: "Caption", hook: "Hook", explain: "App line",
   title: "Hook", pic: "Placeholder", pov: "POV line", S: "S tier", A: "A tier", B: "B tier", C: "C tier", D: "D tier",
-  s1: "Slide 2", s2: "Slide 3", s3: "Slide 4", s4: "Slide 5", s5: "Slide 6", s6: "Slide 7", s7: "Slide 8", s8: "Slide 9", l0: "Level 1 (surface)", l1: "Level 2", l2: "Level 3", l3: "Level 4", l4: "Level 5 (deepest)" };
+  s1: "Slide 2", s2: "Slide 3", s3: "Slide 4", s4: "Slide 5", s5: "Slide 6", s6: "Slide 7", s7: "Slide 8", s8: "Slide 9", lw: "Stat label", lf: "Stat label", lt: "Stat label", ls: "Stat label", lp: "Stat label", uw: "Unit", uf: "Unit", ut: "Unit", jw: "Joke line", js: "Joke line", jp: "Joke line", skip: "Skipped day", persona: "Gym personality", l0: "Level 1 (surface)", l1: "Level 2", l2: "Level 3", l3: "Level 4", l4: "Level 5 (deepest)" };
 // the bank that holds the first-slide hook, per format (hook test + tracker)
 function hookBlock(deck) { const s = deck.slides[0]; return s ? (s.blocks.find((b) => b.bank && (b.bank === "covers" || b.bank === "hook" || b.bank === "a" || b.bank === "title" || b.bank === "chat" || b.bank === "pov" || b.bank.startsWith("meme:"))) || s.blocks[0]) : null; }
 
@@ -586,6 +587,26 @@ const RECIPES = {
     const slides = [cover, tl];
     if (f.app && f.app.length) slides.push(screenSlide(pick(screensFor(f.lang)).id, "app", pick(f.app), 52));
     return { topic, slides };
+  },
+  // Gym Wrapped: year-recap stat cards on bold colour backgrounds, the app's own year story at the end
+  "wrapped"(f) {
+    const B = f.banks, L = f.lang;
+    const fmt = (n) => n.toLocaleString(L === "en" ? "en-US" : L === "es" ? "es-ES" : "hu-HU");
+    const pals = shuffle(WRAP_PALS.map((_, i) => i)); let pi = 0;
+    const wb = (ex) => ({ type: "wrapped", pal: pals[pi++ % pals.length], seed: rand(1e9), ex: ex || null, lang: L });
+    const workouts = 96 + rand(90), fav = pick(B.favEx), reps = (45 + rand(60)) * 20, tons = 160 + rand(340);
+    const cars = Math.max(2, Math.round(tons / 1.4)), skipped = 9 + rand(30);
+    const slides = [
+      slide(wb(), [block("covers", pick(B.covers), "classic", 58, 0.64), block("title", pick(B.title), "poster", 128, 0.42)]),
+      slide(wb(), [block("lw", pick(B.lw), "classic", 52, 0.27), block(null, fmt(workouts), "poster", 250, 0.44), block("uw", pick(B.uw), "classic", 58, 0.56), block("jw", pick(B.jw), "yellow", 48, 0.7)]),
+      slide(wb(fav), [block("lf", pick(B.lf), "classic", 52, 0.19), block(null, exName(fav, L), "poster", 84, 0.585), block(null, fmt(reps), "poster", 140, 0.68), block("uf", pick(B.uf), "classic", 48, 0.76)]),
+      slide(wb(), [block("lt", pick(B.lt), "classic", 52, 0.27), block(null, fmt(tons), "poster", 250, 0.44), block("ut", pick(B.ut), "classic", 58, 0.56), block(null, f.carLine.replace("{c}", fmt(cars)), "yellow", 50, 0.68)]),
+      slide(wb(), [block("ls", pick(B.ls), "classic", 52, 0.27), block("skip", pick(B.skip), "poster", 140, 0.43), block(null, f.skipLine.replace("{k}", String(skipped)), "classic", 56, 0.56), block("js", pick(B.js), "yellow", 48, 0.69)]),
+      slide(wb(), [block("lp", pick(B.lp), "classic", 52, 0.27), block("persona", pick(B.persona), "poster", 96, 0.45), block("jp", pick(B.jp), "yellow", 48, 0.64)])
+    ];
+    const app = screenSlide("story", "app", pick(f.app), 52);
+    if (Math.random() < 0.5) slides.push(app); else slides.splice(slides.length - 1, 0, app);
+    return { slides };
   },
   // POV reaction: gym photo + "POV: ..." line, then the phone in hand with the app
   "en-pov"(f) {
@@ -893,6 +914,35 @@ function drawIceberg(ctx) {
   ctx.setLineDash([]);
 }
 const exFile = (id) => "img/ex/" + id + ".webp";
+// Gym Wrapped colour sets: [top, bottom, shapes]; the first two echo the app's own year and month cards
+const WRAP_PALS = [["#2f55f0", "#0a1760", "#ff5ac8"], ["#0f8a5f", "#04301f", "#c6ff3d"], ["#ff5a1f", "#6e1206", "#ffd60a"], ["#8a2be2", "#24084a", "#00e0ff"], ["#ff3d7f", "#4f0826", "#ffb000"], ["#1b1b1f", "#000000", "#ff7a00"]];
+function drawWrapped(ctx, bg) {
+  const p = WRAP_PALS[(bg.pal || 0) % WRAP_PALS.length]; const rnd = mulberry32(bg.seed || 3);
+  const g = ctx.createLinearGradient(0, 0, W * 0.4, H); g.addColorStop(0, p[0]); g.addColorStop(1, p[1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  // a big disc half off one edge, a set of rings on the other, a wavy ribbon across the bottom
+  const left = rnd() < 0.5;
+  ctx.globalAlpha = 0.9; ctx.fillStyle = p[2];
+  ctx.beginPath(); ctx.arc(left ? -W * 0.12 : W * 1.12, H * (0.08 + rnd() * 0.14), W * (0.36 + rnd() * 0.12), 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 0.55; ctx.strokeStyle = p[2]; ctx.lineWidth = 16;
+  const rx = left ? W * 1.02 : -W * 0.02, ry = H * (0.8 + rnd() * 0.1);
+  for (let k = 1; k <= 4; k++) { ctx.beginPath(); ctx.arc(rx, ry, k * 70, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.globalAlpha = 0.35; ctx.fillStyle = "#000";
+  const by = H * (0.88 + rnd() * 0.04), amp = 40 + rnd() * 40, ph = rnd() * 6;
+  ctx.beginPath(); ctx.moveTo(0, H);
+  for (let x = 0; x <= W; x += 10) ctx.lineTo(x, by + Math.sin(x / 140 + ph) * amp);
+  ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  if (bg.ex) {
+    const im = imgNow(exFile(bg.ex)); const side = 470, ix = (W - side) / 2, iy = H * 0.375 - side / 2;
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+    ctx.fillStyle = "#fff"; roundRect(ctx, ix - 12, iy - 12, side + 24, side + 24, 40); ctx.fill(); ctx.restore();
+    ctx.save(); roundRect(ctx, ix, iy, side, side, 30); ctx.clip(); ctx.fillStyle = "#0a0a0b"; ctx.fillRect(ix, iy, side, side);
+    if (im) { const s = Math.min(im.width, im.height); ctx.imageSmoothingQuality = "high"; ctx.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, ix, iy, side, side); }
+    ctx.restore();
+  }
+}
 function exName(id, lang) { const e = (D.EXERCISES || {})[id]; return e ? (e[lang] || e.en || id) : id; }
 function fitLines(ctx, text, maxW, size, weight) {
   // up to 2 lines, shrinking the font until both fit
@@ -955,6 +1005,8 @@ function renderSlide(deck, sl) {
     ctx.fillStyle = bg.color || "#000"; ctx.fillRect(0, 0, W, H);
   } else if (bg.type === "iceberg") {
     drawIceberg(ctx);
+  } else if (bg.type === "wrapped") {
+    drawWrapped(ctx, bg);
   } else if (bg.type === "tier") {
     drawTier(ctx);
     if (bg.ex) drawTierImages(ctx, bg);
@@ -1080,7 +1132,7 @@ function view2() {
   const bp = $("#bgPanel"); bp.textContent = "";
   const bg = sl.bg;
   const bgName = bg.type === "photo" ? "Photo · " + bg.img : bg.type === "screen" ? "App screen · " + bg.screen : bg.type === "hand" ? "Phone in hand · " + bg.screen
-    : bg.type === "solid" ? "Plain colour" : bg.type === "iceberg" ? "Iceberg" : bg.type === "tier" ? "Tier list" : "Training calendar";
+    : bg.type === "solid" ? "Plain colour" : bg.type === "iceberg" ? "Iceberg" : bg.type === "tier" ? "Tier list" : bg.type === "wrapped" ? "Year recap card" : "Training calendar";
   bp.append(el("h3", {}, ["Image", el("small", { text: bgName })]));
   bp.append(el("div", { class: "row" }, [el("button", { type: "button", class: "btn small", text: "Replace image", onclick: openImagePicker })]));
   if (bg.type === "heatmap") {
@@ -1096,6 +1148,8 @@ function view2() {
     sel.value = bg.color || "#000000";
     sel.addEventListener("change", () => { bg.color = sel.value; rerenderCur(); });
     bp.append(el("div", { style: "margin-top:8px" }, [sel]));
+  } else if (bg.type === "wrapped") {
+    bp.querySelector(".row").append(el("button", { type: "button", class: "btn small", text: "Next colour", onclick: () => { bg.pal = ((bg.pal || 0) + 1) % WRAP_PALS.length; bg.seed = rand(1e9); rerenderCur(); } }));
   } else if (bg.type === "iceberg" || bg.type === "tier") {
     bp.append(el("p", { class: "hint", text: bg.type === "tier" ? "Each row is its own text below. Keep it short, 1–2 items per row." : "Each depth is its own text below, top to bottom." }));
   } else {
